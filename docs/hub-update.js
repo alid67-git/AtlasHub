@@ -14,7 +14,7 @@
   var LAST_CHECK_KEY = "atlas_hub_update_last_check";
   var MIN_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
   var TAG_PREFIX = (CFG.releaseTagPrefix || "hub-v").toLowerCase();
-  var APK_RE = CFG.apkNamePattern || /AtlasHub-.*\.apk$/i;
+  var APK_RE = CFG.apkNamePattern || /AtlasHub(?:-.*)?\.apk$/i;
 
   var COPY = {
     dlProgress: "İndiriliyor… {pct}%",
