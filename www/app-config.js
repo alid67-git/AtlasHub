@@ -1,5 +1,5 @@
 window.ATLAS_HUB = {
-  version: "1.3.3",
+  version: "1.3.4",
   githubOwner: "alid67-git",
   githubRepo: "AtlasHub",
   releaseTagPrefix: "hub-v",
@@ -94,7 +94,10 @@ window.ATLAS_HUB = {
       id: "gpx-edit",
       name: "GPX Edit",
       blurb: "GPX düzenleme",
-      url: "https://github.com/alid67-git/GPX_Edit",
+      url: "https://alid67-git.github.io/GPX_Edit/",
+      icon: "assets/apps/gpxedit.png",
+      packageId: "com.gpxedit.gpx_edit_app",
+      installUrl: "https://github.com/alid67-git/GPX_Edit/releases/download/latest/app-release.apk",
       mark: "GX",
       tone: "sky",
     },
