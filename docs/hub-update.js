@@ -14,7 +14,7 @@
   var LAST_CHECK_KEY = "atlas_hub_update_last_check";
   var MIN_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
   var TAG_PREFIX = (CFG.releaseTagPrefix || "hub-v").toLowerCase();
-  var APK_RE = CFG.apkNamePattern || /AtlasHub-.*\.apk$/i;
+  var APK_RE = CFG.apkNamePattern || /AtlasHub(?:-.*)?\.apk$/i;
 
   var COPY = {
     dlProgress: "İndiriliyor… {pct}%",
@@ -38,6 +38,9 @@
   var pending = null;
   var installing = false;
   var progressHideTimer = null;
+  var stallTimer = null;
+  var lastProgressPct = 0;
+  var STALL_TIMEOUT_MS = 25000;
 
   function $(id) {
     return document.getElementById(id);
@@ -53,6 +56,26 @@
     return s;
   }
 
+  function clearStallTimer() {
+    if (stallTimer) {
+      clearTimeout(stallTimer);
+      stallTimer = null;
+    }
+  }
+
+  function armStallTimer(url) {
+    clearStallTimer();
+    lastProgressPct = 0;
+    stallTimer = setTimeout(function () {
+      if (!installing || lastProgressPct > 0) return;
+      console.warn("Atlas Hub APK download stalled at 0% — opening browser");
+      hideDownloadProgress(0);
+      toast(t("downloadFail"));
+      installing = false;
+      if (url) openExternal(url);
+    }, STALL_TIMEOUT_MS);
+  }
+
   function showDownloadProgress(percent, label) {
     var wrap = $("hub-dl-progress");
     var fill = $("hub-dl-fill");
@@ -60,6 +83,8 @@
     if (!wrap) return;
     clearTimeout(progressHideTimer);
     var pct = Math.max(0, Math.min(100, Number(percent) || 0));
+    if (pct > lastProgressPct) lastProgressPct = pct;
+    if (pct > 0) clearStallTimer();
     wrap.hidden = false;
     if (fill) fill.style.width = pct + "%";
     if (text) {
@@ -70,6 +95,7 @@
 
   function hideDownloadProgress(delayMs) {
     clearTimeout(progressHideTimer);
+    clearStallTimer();
     var run = function () {
       var wrap = $("hub-dl-progress");
       var fill = $("hub-dl-fill");
@@ -207,8 +233,14 @@
       }
     } catch (_) {}
     showDownloadProgress(0, t("dlProgress", { pct: 0 }));
-    var result = await plugin.downloadAndInstall({ url: url });
-    return { mode: "native", result: result };
+    armStallTimer(url);
+    try {
+      var result = await plugin.downloadAndInstall({ url: url });
+      return { mode: "native", result: result };
+    } catch (err) {
+      clearStallTimer();
+      throw err;
+    }
   }
 
   function shouldSkip(force) {
@@ -331,7 +363,6 @@
     var btn = $("btn-hub-update-now");
     if (btn) btn.disabled = true;
     hideModal();
-    showDownloadProgress(0, t("dlProgress", { pct: 0 }));
     try {
       await downloadAndInstall(url);
     } catch (err) {
@@ -346,9 +377,6 @@
       installing = false;
     } finally {
       if (btn) btn.disabled = false;
-      setTimeout(function () {
-        installing = false;
-      }, 2000);
     }
   }
 
