@@ -99,11 +99,12 @@
     return scheme.indexOf(":") >= 0 ? scheme : scheme + "://";
   }
 
-  /** iPhone Safari/PWA: custom URL scheme → native app; else install/web fallback. */
+  /** iPhone Safari/PWA: custom URL scheme → native app; else web (then install). */
   function launchIosNative(item) {
     var scheme = normalizeScheme(item.iosScheme);
     if (!scheme) return false;
-    var fallback = item.iosInstallUrl || item.url;
+    // Prefer web over Ad Hoc install when scheme fails (old IPA / not rebuilt yet).
+    var fallback = item.url || item.iosInstallUrl;
     var left = false;
     function markLeft() {
       left = true;
