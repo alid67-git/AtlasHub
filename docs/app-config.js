@@ -1,5 +1,5 @@
 window.ATLAS_HUB = {
-  version: "1.3.6",
+  version: "1.3.7",
   githubOwner: "alid67-git",
   githubRepo: "AtlasHub",
   releaseTagPrefix: "hub-v",
