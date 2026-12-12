@@ -3,8 +3,8 @@ window.ATLAS_HUB = {
   githubOwner: "alid67-git",
   githubRepo: "AtlasHub",
   releaseTagPrefix: "hub-v",
-  apkNamePattern: /AtlasHub-.*\.apk$/i,
-  apkReleaseUrl: "https://github.com/alid67-git/AtlasHub/releases/latest",
+  apkNamePattern: /AtlasHub(?:-.*)?\.apk$/i,
+  apkReleaseUrl: "https://github.com/alid67-git/AtlasHub/releases/download/android-latest/AtlasHub.apk",
   dncrHubUrl: "https://alid67-git.github.io/DNCR-Games/",
   apps: [
     {
