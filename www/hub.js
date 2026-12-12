@@ -96,7 +96,12 @@
 
   function normalizeScheme(scheme) {
     if (!scheme) return "";
-    return scheme.indexOf(":") >= 0 ? scheme : scheme + "://";
+    var s = String(scheme).trim();
+    if (!s) return "";
+    if (s.indexOf(":") < 0) s += "://";
+    // Safari often rejects bare "app://" as invalid; always include a path.
+    if (/:\/\/\s*$/.test(s)) s += "open";
+    return s;
   }
 
   /** iPhone Safari/PWA: custom URL scheme → native app; else web (then install). */
@@ -113,8 +118,27 @@
     window.addEventListener("pagehide", markLeft);
     var started = Date.now();
     try {
-      window.location.href = scheme;
-    } catch (_) {}
+      // Hidden iframe avoids some Safari “invalid address” alerts when the
+      // scheme is missing; top-level assign still needed when iframe is blocked.
+      var iframe = document.createElement("iframe");
+      iframe.setAttribute("aria-hidden", "true");
+      iframe.style.cssText = "display:none;width:0;height:0;border:0;position:absolute";
+      iframe.src = scheme;
+      document.body.appendChild(iframe);
+      setTimeout(function () {
+        try {
+          if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+        } catch (_) {}
+      }, 2000);
+      setTimeout(function () {
+        if (left || document.hidden) return;
+        window.location.href = scheme;
+      }, 250);
+    } catch (_) {
+      try {
+        window.location.href = scheme;
+      } catch (_) {}
+    }
     setTimeout(function () {
       document.removeEventListener("visibilitychange", markLeft);
       window.removeEventListener("pagehide", markLeft);
@@ -122,7 +146,7 @@
       if (!left && !document.hidden && Date.now() - started < 2500 && fallback) {
         openUrl(fallback);
       }
-    }, 1400);
+    }, 1600);
     return true;
   }
 
