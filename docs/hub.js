@@ -87,6 +87,44 @@
     if (modal) modal.hidden = true;
   }
 
+  function isIos() {
+    var ua = navigator.userAgent || "";
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    // iPadOS desktop UA
+    return navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  }
+
+  function normalizeScheme(scheme) {
+    if (!scheme) return "";
+    return scheme.indexOf(":") >= 0 ? scheme : scheme + "://";
+  }
+
+  /** iPhone Safari/PWA: custom URL scheme → native app; else install/web fallback. */
+  function launchIosNative(item) {
+    var scheme = normalizeScheme(item.iosScheme);
+    if (!scheme) return false;
+    var fallback = item.iosInstallUrl || item.url;
+    var left = false;
+    function markLeft() {
+      left = true;
+    }
+    document.addEventListener("visibilitychange", markLeft);
+    window.addEventListener("pagehide", markLeft);
+    var started = Date.now();
+    try {
+      window.location.href = scheme;
+    } catch (_) {}
+    setTimeout(function () {
+      document.removeEventListener("visibilitychange", markLeft);
+      window.removeEventListener("pagehide", markLeft);
+      // App opened → page backgrounded. Still visible → scheme failed.
+      if (!left && !document.hidden && Date.now() - started < 2500 && fallback) {
+        openUrl(fallback);
+      }
+    }, 1400);
+    return true;
+  }
+
   async function launchItem(item) {
     if (!item) return;
 
@@ -104,6 +142,11 @@
       }
       showInstallModal(item);
       return;
+    }
+
+    // iPhone: native scheme (RideAtlas / DayAtlas / MedyaAtlas)
+    if (!isCapacitor() && isIos() && item.iosScheme && item.preferNative !== false) {
+      if (launchIosNative(item)) return;
     }
 
     if (item.url) await openUrl(item.url);

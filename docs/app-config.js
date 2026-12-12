@@ -1,5 +1,5 @@
 window.ATLAS_HUB = {
-  version: "1.3.4",
+  version: "1.3.5",
   githubOwner: "alid67-git",
   githubRepo: "AtlasHub",
   releaseTagPrefix: "hub-v",
@@ -15,6 +15,8 @@ window.ATLAS_HUB = {
       icon: "assets/apps/rideatlas.png",
       packageId: "com.rideatlas.rideatlas",
       installUrl: "https://github.com/alid67-git/RideAtlas/releases/download/android-latest/RideAtlas.apk",
+      iosScheme: "rideatlas://",
+      iosInstallUrl: "https://alid67-git.github.io/RideAtlas/install-adhoc.html",
     },
     {
       id: "dayatlas",
@@ -24,6 +26,8 @@ window.ATLAS_HUB = {
       icon: "assets/apps/dayatlas.png",
       packageId: "com.dayatlas.app",
       installUrl: "https://github.com/alid67-git/DayAtlas/releases/download/android-latest/DayAtlas.apk",
+      iosScheme: "dayatlas://",
+      iosInstallUrl: "https://alid67-git.github.io/DayAtlas/install-adhoc.html",
     },
     {
       id: "medyaatlas",
@@ -33,6 +37,7 @@ window.ATLAS_HUB = {
       icon: "assets/apps/medyaatlas.png",
       packageId: "com.medyaatlas.medyaatlas_mobile",
       installUrl: "https://github.com/alid67-git/MedyaAtlas/releases/download/v1.0.111/MedyaAtlas.apk",
+      iosScheme: "medyaatlas://",
     },
     {
       id: "expenseatlas",
