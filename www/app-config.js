@@ -1,5 +1,5 @@
 window.ATLAS_HUB = {
-  version: "1.3.7",
+  version: "1.3.8",
   githubOwner: "alid67-git",
   githubRepo: "AtlasHub",
   releaseTagPrefix: "hub-v",
@@ -49,6 +49,22 @@ window.ATLAS_HUB = {
       installUrl: "https://github.com/alid67-git/expenseAtlas/releases/download/apk-v1.0.19/ExpenseAtlas-1.0.19.apk",
     },
     {
+      id: "bankatlas",
+      name: "BankAtlas",
+      blurb: "Ekstre · kart · rapor",
+      url: "https://bank-atlas-tau.vercel.app/",
+      icon: "assets/apps/bankatlas.png",
+    },
+    {
+      id: "citygate",
+      name: "Citygate P111",
+      blurb: "Kira · doluluk · ödeme",
+      url: "https://github.com/alid67-git/CityGate-House-Rent/releases/latest",
+      icon: "assets/apps/citygate.png",
+      packageId: "com.alidincer.citygatep111",
+      installUrl: "https://github.com/alid67-git/CityGate-House-Rent/releases/latest/download/CitygateP111.apk",
+    },
+    {
       id: "kolay-dil",
       name: "Kolay Dil",
       blurb: "Dil öğrenme · pratik",
@@ -94,6 +110,21 @@ window.ATLAS_HUB = {
       url: "https://www.cudyturkiye.com",
       mark: "CT",
       tone: "",
+    },
+    {
+      id: "cudy-budget",
+      name: "Cudy Bütçe",
+      blurb: "Pazarlama bütçesi",
+      url: "https://cudy-marketing-budget.vercel.app/",
+      icon: "assets/apps/cudybudget.png",
+    },
+    {
+      id: "cudy-b2b",
+      name: "Cudy B2B",
+      blurb: "Toptancı stok · fiyat",
+      url: "https://github.com/alid67-git/cudyB2BPlatform",
+      mark: "B2",
+      tone: "sky",
     },
     {
       id: "gpx-edit",
