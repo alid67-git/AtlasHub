@@ -36,7 +36,7 @@ window.ATLAS_HUB = {
       url: "https://alid67-git.github.io/MedyaAtlas/",
       icon: "assets/apps/medyaatlas.png",
       packageId: "com.medyaatlas.medyaatlas_mobile",
-      installUrl: "https://github.com/alid67-git/MedyaAtlas/releases/download/v1.0.111/MedyaAtlas.apk",
+      installUrl: "https://github.com/alid67-git/MedyaAtlas/releases/download/android-latest/MedyaAtlas.apk",
       iosScheme: "medyaatlas://",
     },
     {
