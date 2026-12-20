@@ -1,5 +1,5 @@
 window.ATLAS_HUB = {
-  version: "1.3.8",
+  version: "1.3.9",
   githubOwner: "alid67-git",
   githubRepo: "AtlasHub",
   releaseTagPrefix: "hub-v",
@@ -63,6 +63,10 @@ window.ATLAS_HUB = {
       icon: "assets/apps/citygate.png",
       packageId: "com.alidincer.citygatep111",
       installUrl: "https://github.com/alid67-git/CityGate-House-Rent/releases/latest/download/CitygateP111.apk",
+      iosNativeOnly: true,
+      iosInstallUrl: "https://github.com/alid67-git/CityGate-House-Rent/releases",
+      iosHelp:
+        "Citygate iPhone Safari’de çalışmaz: Club Miracle girişi yalnızca kurulu uygulamada olur. iOS paketi imzasız IPA’dır; Sideloadly veya AltStore ile yüklemeniz gerekir.",
     },
     {
       id: "kolay-dil",
@@ -125,6 +129,9 @@ window.ATLAS_HUB = {
       url: "https://github.com/alid67-git/cudyB2BPlatform",
       mark: "B2",
       tone: "sky",
+      iosUnavailable: true,
+      iosHelp:
+        "Cudy B2B paneli henüz iPhone’dan açılacak canlı adrese bağlı değil. Hub şu an özel GitHub deposuna gidiyor; Safari orada 404 görür. Panel yayınlanınca bu kutu o adresi açacak.",
     },
     {
       id: "gpx-edit",

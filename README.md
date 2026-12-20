@@ -42,5 +42,7 @@ Yeni sürüm varsa MedyaAtlas tarzı diyalog → indir → kur. Elle:
 > güncelleme görür. `www/version.json` yükseltip APK release etmezseniz telefon
 > eski menüyü gösterir ama “Güncelsin” der — çünkü son yayınlanan APK hâlâ o sürüm.
 
-Menü: `www/app-config.js` · Pages: `docs/` · sürüm: `www/version.json`  
+Menü: `www/app-config.js` · Pages: `docs/` · sürüm: `www/version.json`
+
+iPhone Hub: Citygate Safari’de giriş yapamaz (yalnızca kurulu uygulama). Cudy B2B henüz canlı panel adresine bağlı değil. BankAtlas Grok Build kimliği ister; Safari’de kimlik yoksa API 401 döner.  
 Android `versionName` / `versionCode`: `android/app/build.gradle` (version.json ile aynı tut).
