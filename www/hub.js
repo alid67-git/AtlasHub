@@ -65,7 +65,7 @@
     }
   }
 
-  function showInstallModal(item) {
+  function showInstallModal(item, opts) {
     pendingItem = item;
     var modal = document.getElementById("install-modal");
     var title = document.getElementById("install-title");
@@ -73,11 +73,14 @@
     var installBtn = document.getElementById("btn-install");
     var webBtn = document.getElementById("btn-open-web");
     if (!modal || !item) return;
-    title.textContent = (item.name || "Uygulama") + " kurulu değil";
+    opts = opts || {};
+    title.textContent = opts.title || (item.name || "Uygulama") + " kurulu değil";
     body.textContent =
+      opts.body ||
       "Bu uygulamayı Android’de çalıştırmak için önce kurmanız gerekiyor. Aşağıdan APK’yı indirip kurabilirsiniz.";
-    installBtn.hidden = !item.installUrl;
-    webBtn.hidden = !item.url;
+    installBtn.textContent = opts.installLabel || "Şuradan kur (APK)";
+    installBtn.hidden = opts.hideInstall != null ? opts.hideInstall : !item.installUrl;
+    webBtn.hidden = opts.hideWeb != null ? opts.hideWeb : !item.url;
     modal.hidden = false;
   }
 
@@ -174,6 +177,30 @@
       if (launchIosNative(item)) return;
     }
 
+    // iPhone: native-only apps (Citygate) cannot log in from Safari.
+    if (!isCapacitor() && isIos() && item.iosNativeOnly) {
+      showInstallModal(item, {
+        title: item.name || "Uygulama",
+        body:
+          item.iosHelp ||
+          "Bu uygulama iPhone tarayıcısında çalışmaz. Kurulu native sürüm gerekir.",
+        installLabel: "iOS kurulum sayfası",
+        hideInstall: !item.iosInstallUrl,
+        hideWeb: true,
+      });
+      return;
+    }
+
+    if (!isCapacitor() && isIos() && item.iosUnavailable) {
+      showInstallModal(item, {
+        title: item.name || "Uygulama",
+        body: item.iosHelp || "Bu kutu iPhone’da henüz açılamıyor.",
+        hideInstall: true,
+        hideWeb: true,
+      });
+      return;
+    }
+
     if (item.url) await openUrl(item.url);
   }
 
@@ -244,7 +271,12 @@
 
   if (btnInstall) {
     btnInstall.addEventListener("click", function () {
-      if (pendingItem && pendingItem.installUrl) openUrl(pendingItem.installUrl);
+      var installTarget =
+        pendingItem &&
+        (isIos() && pendingItem.iosInstallUrl
+          ? pendingItem.iosInstallUrl
+          : pendingItem.installUrl);
+      if (installTarget) openUrl(installTarget);
     });
   }
   if (btnWeb) {
