@@ -44,5 +44,7 @@ Yeni sürüm varsa MedyaAtlas tarzı diyalog → indir → kur. Elle:
 
 Menü: `www/app-config.js` · Pages: `docs/` · sürüm: `www/version.json`
 
-iPhone Hub: Citygate Safari’de giriş yapamaz (yalnızca kurulu uygulama). Cudy B2B henüz canlı panel adresine bağlı değil. BankAtlas Grok Build kimliği ister; Safari’de kimlik yoksa API 401 döner.  
+iPhone Hub: Citygate Safari’de giriş yapamaz (yalnızca kurulu uygulama). Cudy B2B henüz canlı panel adresine bağlı değil. BankAtlas Grok Build kimliği ister; Safari’de kimlik yoksa API 401 döner.
+
+RideAtlas / DayAtlas / MedyaAtlas: native uygulama yoksa Hub `rideatlas://` gibi özel adresi Safari’ye vermez; web sürümünü açar. Aksi halde Safari “adres geçersiz” der.  
 Android `versionName` / `versionCode`: `android/app/build.gradle` (version.json ile aynı tut).

@@ -40,6 +40,11 @@
         return;
       }
     } catch (_) {}
+    // iPhone PWA: window.open sıkça engellenir; https adresleri aynı pencerede aç.
+    if (isIos() && /^https?:/i.test(url)) {
+      window.location.href = url;
+      return;
+    }
     window.open(url, "_blank", "noopener");
   }
 
@@ -107,11 +112,12 @@
     return s;
   }
 
-  /** iPhone Safari/PWA: custom URL scheme → native app; else web (then install). */
+  /** iPhone Safari/PWA: try native app in a hidden frame; never send Safari
+   *  the custom scheme as a top-level address. Missing apps then show
+   *  “adres geçersiz”. Fallback is the https web app. */
   function launchIosNative(item) {
     var scheme = normalizeScheme(item.iosScheme);
     if (!scheme) return false;
-    // Prefer web over Ad Hoc install when scheme fails (old IPA / not rebuilt yet).
     var fallback = item.url || item.iosInstallUrl;
     var left = false;
     function markLeft() {
@@ -119,10 +125,7 @@
     }
     document.addEventListener("visibilitychange", markLeft);
     window.addEventListener("pagehide", markLeft);
-    var started = Date.now();
     try {
-      // Hidden iframe avoids some Safari “invalid address” alerts when the
-      // scheme is missing; top-level assign still needed when iframe is blocked.
       var iframe = document.createElement("iframe");
       iframe.setAttribute("aria-hidden", "true");
       iframe.style.cssText = "display:none;width:0;height:0;border:0;position:absolute";
@@ -133,23 +136,14 @@
           if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
         } catch (_) {}
       }, 2000);
-      setTimeout(function () {
-        if (left || document.hidden) return;
-        window.location.href = scheme;
-      }, 250);
-    } catch (_) {
-      try {
-        window.location.href = scheme;
-      } catch (_) {}
-    }
+    } catch (_) {}
     setTimeout(function () {
       document.removeEventListener("visibilitychange", markLeft);
       window.removeEventListener("pagehide", markLeft);
-      // App opened → page backgrounded. Still visible → scheme failed.
-      if (!left && !document.hidden && Date.now() - started < 2500 && fallback) {
+      if (!left && !document.hidden && fallback) {
         openUrl(fallback);
       }
-    }, 1600);
+    }, 1200);
     return true;
   }
 
