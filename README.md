@@ -33,14 +33,16 @@ cd android && ./gradlew assembleDebug
 # → android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Android hub APK açılışta GitHub Releases’i kontrol eder (`hub-v*` + `AtlasHub-*.apk`).
+Android hub APK açılışta GitHub Releases’i kontrol eder (`hub-v*` + `AtlasHub.apk`).
 Yeni sürüm varsa MedyaAtlas tarzı diyalog → indir → kur. Elle:
 **Güncellemeyi kontrol et**.
 
-> **Önemli:** Web (`docs/` / GitHub Pages) anında güncellenir; Android APK ise
-> yalnızca yeni bir **Release** (`hub-vX.Y.Z` + `AtlasHub-X.Y.Z.apk`) yayınlanınca
-> güncelleme görür. `www/version.json` yükseltip APK release etmezseniz telefon
-> eski menüyü gösterir ama “Güncelsin” der — çünkü son yayınlanan APK hâlâ o sürüm.
+Sabit indirme linki:
+https://github.com/alid67-git/AtlasHub/releases/download/android-latest/AtlasHub.apk
+
+> **Önemli:** Her yeni sürümde web ile birlikte APK da güncellenir.
+> `hub-vX.Y.Z` release + `AtlasHub.apk` yayınlanır ve `android-latest` aynı APK ile yenilenir.
+> Yalnızca `www/version.json` yükseltmek yetmez; telefon eski APK’da kalır.
 
 Menü: `www/app-config.js` · Pages: `docs/` · sürüm: `www/version.json`
 

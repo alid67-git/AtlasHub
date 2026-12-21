@@ -1,12 +1,7 @@
 package com.dncr.atlashub;
 
-import android.app.DownloadManager;
-import android.content.BroadcastReceiver;
-import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.pm.PackageManager;
-import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
@@ -24,21 +19,37 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * Atlas Hub APK güncelleme: DownloadManager + kurulum Intent.
- * Capacitor WebView tek başına .apk indirmeyi/kurmayı açmaz.
+ * Atlas Hub APK güncelleme: HttpURLConnection indirme + kurulum Intent.
+ *
+ * GitHub release asset URL'leri 302 → Azure CDN. Android DownloadManager
+ * sıkça User-Agent / yönlendirme yüzünden STATUS_PENDING'de kalır (UI: %0).
+ * Doğrudan HTTP indirme + tarayıcı UA daha güvenilir.
  */
 @CapacitorPlugin(name = "HubApk")
 public class HubApkPlugin extends Plugin {
     private static final String TAG = "HubApk";
     private static final String APK_NAME = "atlas-hub-update.apk";
-    private static final long PROGRESS_INTERVAL_MS = 200L;
+    private static final String USER_AGENT =
+            "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 "
+                    + "(KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36 AtlasHub/1";
+    private static final int CONNECT_TIMEOUT_MS = 20000;
+    private static final int READ_TIMEOUT_MS = 60000;
+    private static final int MAX_REDIRECTS = 8;
 
-    private long downloadId = -1;
-    private BroadcastReceiver downloadReceiver;
-    private Handler progressHandler;
-    private Runnable progressRunnable;
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private final AtomicBoolean downloading = new AtomicBoolean(false);
+    private Future<?> downloadFuture;
 
     @PluginMethod
     public void openExternal(PluginCall call) {
@@ -82,121 +93,161 @@ public class HubApkPlugin extends Plugin {
             }
         }
 
-        try {
-            File destDir = getContext().getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
-            if (destDir != null && !destDir.exists()) {
-                //noinspection ResultOfMethodCallIgnored
-                destDir.mkdirs();
-            }
-            File dest = new File(destDir, APK_NAME);
-            if (dest.exists()) {
-                //noinspection ResultOfMethodCallIgnored
-                dest.delete();
-            }
-
-            DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
-            req.setTitle("Atlas Hub güncelleme");
-            req.setDescription("Yeni hub APK indiriliyor");
-            req.setMimeType("application/vnd.android.package-archive");
-            req.setNotificationVisibility(
-                    DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-            req.setDestinationInExternalFilesDir(
-                    getContext(), Environment.DIRECTORY_DOWNLOADS, APK_NAME);
-            req.setAllowedOverMetered(true);
-            req.setAllowedOverRoaming(true);
-
-            DownloadManager dm =
-                    (DownloadManager) getContext().getSystemService(Context.DOWNLOAD_SERVICE);
-            if (dm == null) {
-                call.reject("download_manager_missing");
-                return;
-            }
-
-            unregisterReceiverQuietly();
-            stopProgressPolling();
-            downloadId = dm.enqueue(req);
-            registerDownloadReceiver();
-            startProgressPolling();
-            emitProgress(0, -1, DownloadManager.STATUS_RUNNING);
-
-            JSObject ret = new JSObject();
-            ret.put("downloadId", downloadId);
-            ret.put("ok", true);
-            call.resolve(ret);
-        } catch (Exception e) {
-            Log.e(TAG, "downloadAndInstall", e);
-            stopProgressPolling();
-            try {
-                Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                getContext().startActivity(intent);
-                call.resolve(new JSObject().put("fallback", "browser"));
-            } catch (Exception e2) {
-                call.reject(e.getMessage() != null ? e.getMessage() : "download_fail");
-            }
+        if (!downloading.compareAndSet(false, true)) {
+            call.reject("download_in_progress");
+            return;
         }
+
+        JSObject started = new JSObject();
+        started.put("ok", true);
+        started.put("mode", "http");
+        call.resolve(started);
+
+        emitProgress(0, -1, "running");
+
+        final String downloadUrl = url;
+        downloadFuture =
+                executor.submit(
+                        () -> {
+                            try {
+                                File apk = downloadToFile(downloadUrl);
+                                mainHandler.post(
+                                        () -> {
+                                            try {
+                                                emitProgress(
+                                                        apk.length(), apk.length(), "successful");
+                                                promptInstall(apk);
+                                            } catch (Exception e) {
+                                                Log.e(TAG, "promptInstall", e);
+                                                notifyListeners(
+                                                        "installError", errObj(e.getMessage()));
+                                            } finally {
+                                                downloading.set(false);
+                                            }
+                                        });
+                            } catch (Exception e) {
+                                Log.e(TAG, "download", e);
+                                mainHandler.post(
+                                        () -> {
+                                            downloading.set(false);
+                                            notifyListeners(
+                                                    "installError",
+                                                    errObj(
+                                                            e.getMessage() != null
+                                                                    ? e.getMessage()
+                                                                    : "download_fail"));
+                                        });
+                            }
+                        });
     }
 
-    private void startProgressPolling() {
-        stopProgressPolling();
-        progressHandler = new Handler(Looper.getMainLooper());
-        progressRunnable =
-                new Runnable() {
-                    @Override
-                    public void run() {
-                        if (downloadId < 0 || progressHandler == null) return;
-                        boolean done = false;
-                        try {
-                            done = queryAndEmitProgress();
-                        } catch (Exception e) {
-                            Log.w(TAG, "progress poll", e);
-                        }
-                        if (!done && progressHandler != null && progressRunnable != null) {
-                            progressHandler.postDelayed(progressRunnable, PROGRESS_INTERVAL_MS);
+    private File downloadToFile(String startUrl) throws Exception {
+        File destDir = getContext().getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+        if (destDir == null) {
+            throw new IllegalStateException("downloads_dir_missing");
+        }
+        if (!destDir.exists()) {
+            //noinspection ResultOfMethodCallIgnored
+            destDir.mkdirs();
+        }
+        File dest = new File(destDir, APK_NAME);
+        File partial = new File(destDir, APK_NAME + ".part");
+        if (dest.exists()) {
+            //noinspection ResultOfMethodCallIgnored
+            dest.delete();
+        }
+        if (partial.exists()) {
+            //noinspection ResultOfMethodCallIgnored
+            partial.delete();
+        }
+
+        HttpURLConnection conn = null;
+        String current = startUrl;
+        try {
+            for (int hop = 0; hop <= MAX_REDIRECTS; hop++) {
+                URL u = new URL(current);
+                conn = (HttpURLConnection) u.openConnection();
+                conn.setInstanceFollowRedirects(false);
+                conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
+                conn.setReadTimeout(READ_TIMEOUT_MS);
+                conn.setRequestProperty("User-Agent", USER_AGENT);
+                conn.setRequestProperty("Accept", "*/*");
+                conn.setRequestProperty("Accept-Encoding", "identity");
+                conn.connect();
+
+                int code = conn.getResponseCode();
+                if (code == HttpURLConnection.HTTP_MOVED_PERM
+                        || code == HttpURLConnection.HTTP_MOVED_TEMP
+                        || code == HttpURLConnection.HTTP_SEE_OTHER
+                        || code == 307
+                        || code == 308) {
+                    String loc = conn.getHeaderField("Location");
+                    conn.disconnect();
+                    conn = null;
+                    if (loc == null || loc.isEmpty()) {
+                        throw new IllegalStateException("redirect_missing");
+                    }
+                    current = new URL(u, loc).toString();
+                    continue;
+                }
+
+                if (code < 200 || code >= 300) {
+                    throw new IllegalStateException("http_" + code);
+                }
+
+                long total = conn.getContentLengthLong();
+                try (InputStream in = conn.getInputStream();
+                        FileOutputStream out = new FileOutputStream(partial)) {
+                    byte[] buf = new byte[64 * 1024];
+                    long soFar = 0L;
+                    long lastEmit = 0L;
+                    int n;
+                    while ((n = in.read(buf)) != -1) {
+                        out.write(buf, 0, n);
+                        soFar += n;
+                        long now = System.currentTimeMillis();
+                        if (now - lastEmit >= 200L || (total > 0 && soFar >= total)) {
+                            lastEmit = now;
+                            final long bytes = soFar;
+                            final long tot = total;
+                            mainHandler.post(() -> emitProgress(bytes, tot, "running"));
                         }
                     }
-                };
-        progressHandler.post(progressRunnable);
-    }
+                    out.flush();
+                }
 
-    private void stopProgressPolling() {
-        if (progressHandler != null && progressRunnable != null) {
-            progressHandler.removeCallbacks(progressRunnable);
-        }
-        progressHandler = null;
-        progressRunnable = null;
-    }
+                if (!partial.renameTo(dest)) {
+                    // rename failed (cross-fs) — copy then delete
+                    try (InputStream in = new java.io.FileInputStream(partial);
+                            FileOutputStream out = new FileOutputStream(dest)) {
+                        byte[] buf = new byte[64 * 1024];
+                        int n;
+                        while ((n = in.read(buf)) != -1) {
+                            out.write(buf, 0, n);
+                        }
+                    }
+                    //noinspection ResultOfMethodCallIgnored
+                    partial.delete();
+                }
 
-    private boolean queryAndEmitProgress() {
-        DownloadManager dm =
-                (DownloadManager) getContext().getSystemService(Context.DOWNLOAD_SERVICE);
-        if (dm == null || downloadId < 0) return true;
-
-        DownloadManager.Query q = new DownloadManager.Query();
-        q.setFilterById(downloadId);
-        Cursor c = dm.query(q);
-        if (c == null) return false;
-        try {
-            if (!c.moveToFirst()) return false;
-            int statusIdx = c.getColumnIndex(DownloadManager.COLUMN_STATUS);
-            int soFarIdx = c.getColumnIndex(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR);
-            int totalIdx = c.getColumnIndex(DownloadManager.COLUMN_TOTAL_SIZE_BYTES);
-            int status = statusIdx >= 0 ? c.getInt(statusIdx) : -1;
-            long soFar = soFarIdx >= 0 ? c.getLong(soFarIdx) : 0L;
-            long total = totalIdx >= 0 ? c.getLong(totalIdx) : -1L;
-            emitProgress(soFar, total, status);
-            return status == DownloadManager.STATUS_SUCCESSFUL
-                    || status == DownloadManager.STATUS_FAILED;
+                if (!dest.exists() || dest.length() < 1000) {
+                    throw new IllegalStateException("apk_missing");
+                }
+                return dest;
+            }
+            throw new IllegalStateException("too_many_redirects");
         } finally {
-            c.close();
+            if (conn != null) {
+                conn.disconnect();
+            }
         }
     }
 
-    private void emitProgress(long soFar, long total, int status) {
+    private void emitProgress(long soFar, long total, String status) {
         int percent = 0;
         if (total > 0) {
             percent = (int) Math.min(100L, Math.max(0L, (soFar * 100L) / total));
-        } else if (status == DownloadManager.STATUS_SUCCESSFUL) {
+        } else if ("successful".equals(status)) {
             percent = 100;
         }
         JSObject ev = new JSObject();
@@ -207,57 +258,7 @@ public class HubApkPlugin extends Plugin {
         notifyListeners("downloadProgress", ev);
     }
 
-    private void registerDownloadReceiver() {
-        downloadReceiver =
-                new BroadcastReceiver() {
-                    @Override
-                    public void onReceive(Context context, Intent intent) {
-                        long id = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1);
-                        if (id != downloadId) return;
-                        stopProgressPolling();
-                        try {
-                            emitProgress(1, 1, DownloadManager.STATUS_SUCCESSFUL);
-                            promptInstall();
-                        } catch (Exception e) {
-                            Log.e(TAG, "promptInstall", e);
-                            notifyListeners("installError", errObj(e.getMessage()));
-                        } finally {
-                            unregisterReceiverQuietly();
-                        }
-                    }
-                };
-        IntentFilter filter = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
-        if (Build.VERSION.SDK_INT >= 33) {
-            getContext().registerReceiver(downloadReceiver, filter, Context.RECEIVER_EXPORTED);
-        } else {
-            getContext().registerReceiver(downloadReceiver, filter);
-        }
-    }
-
-    private void promptInstall() {
-        DownloadManager dm =
-                (DownloadManager) getContext().getSystemService(Context.DOWNLOAD_SERVICE);
-        if (dm == null) throw new IllegalStateException("download_manager_missing");
-
-        DownloadManager.Query q = new DownloadManager.Query();
-        q.setFilterById(downloadId);
-        Cursor c = dm.query(q);
-        if (c == null) throw new IllegalStateException("download_query_fail");
-        try {
-            if (!c.moveToFirst()) throw new IllegalStateException("download_missing");
-            int statusIdx = c.getColumnIndex(DownloadManager.COLUMN_STATUS);
-            int status = statusIdx >= 0 ? c.getInt(statusIdx) : -1;
-            if (status != DownloadManager.STATUS_SUCCESSFUL) {
-                throw new IllegalStateException("download_status_" + status);
-            }
-        } finally {
-            c.close();
-        }
-
-        File apk =
-                new File(
-                        getContext().getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS),
-                        APK_NAME);
+    private void promptInstall(File apk) {
         if (!apk.exists() || apk.length() < 1000) {
             throw new IllegalStateException("apk_missing");
         }
@@ -283,19 +284,13 @@ public class HubApkPlugin extends Plugin {
         return o;
     }
 
-    private void unregisterReceiverQuietly() {
-        if (downloadReceiver == null) return;
-        try {
-            getContext().unregisterReceiver(downloadReceiver);
-        } catch (Exception ignored) {
-        }
-        downloadReceiver = null;
-    }
-
     @Override
     protected void handleOnDestroy() {
-        stopProgressPolling();
-        unregisterReceiverQuietly();
+        if (downloadFuture != null) {
+            downloadFuture.cancel(true);
+        }
+        downloading.set(false);
+        executor.shutdownNow();
         super.handleOnDestroy();
     }
 }
