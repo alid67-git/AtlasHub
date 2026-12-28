@@ -1,5 +1,5 @@
 window.ATLAS_HUB = {
-  version: "1.3.11",
+  version: "1.3.12",
   githubOwner: "alid67-git",
   githubRepo: "AtlasHub",
   releaseTagPrefix: "hub-v",
@@ -46,7 +46,28 @@ window.ATLAS_HUB = {
       url: "https://expenseatlas.vercel.app/",
       icon: "assets/apps/expenseatlas.png",
       packageId: "app.expenseatlas",
-      installUrl: "https://github.com/alid67-git/expenseAtlas/releases/download/apk-v1.0.19/ExpenseAtlas-1.0.19.apk",
+      installUrl: "https://expenseatlas.vercel.app/MoneyAtlas.apk",
+    },
+    {
+      id: "data-usage",
+      name: "Data Usage Atlas",
+      blurb: "GSM · Wi-Fi sayaç",
+      url: "data-usage.html",
+      icon: "assets/apps/datausage.png",
+      packageId: "com.datausageatlas.app",
+      installUrl: "https://github.com/alid67-git/data-usage-atlas-indir/releases/latest/download/DataUsageAtlas.apk",
+      iosScheme: "datausageatlas://",
+      iosNativeOnly: true,
+      iosInstallUrl: "data-usage.html",
+      iosHelp:
+        "Data Usage Atlas iPhone tarayıcısında çalışmaz. Uygulama kuruluysa Hub onu açar; değilse Sideloadly ile IPA yüklemeniz gerekir.",
+    },
+    {
+      id: "saglik",
+      name: "Sağlık Hub",
+      blurb: "Tahlil · aile takibi",
+      url: "https://saglik-takip-seven.vercel.app/",
+      icon: "assets/apps/saglik.png",
     },
     {
       id: "bankatlas",
@@ -62,7 +83,7 @@ window.ATLAS_HUB = {
       url: "https://github.com/alid67-git/CityGate-House-Rent/releases/latest",
       icon: "assets/apps/citygate.png",
       packageId: "com.alidincer.citygatep111",
-      installUrl: "https://github.com/alid67-git/CityGate-House-Rent/releases/latest/download/CitygateP111.apk",
+      installUrl: "https://github.com/alid67-git/CityGate-House-Rent/releases/download/android-latest/CitygateP111.apk",
       iosNativeOnly: true,
       iosInstallUrl: "https://github.com/alid67-git/CityGate-House-Rent/releases",
       iosHelp:

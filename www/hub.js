@@ -140,9 +140,21 @@
     setTimeout(function () {
       document.removeEventListener("visibilitychange", markLeft);
       window.removeEventListener("pagehide", markLeft);
-      if (!left && !document.hidden && fallback) {
-        openUrl(fallback);
+      if (left || document.hidden) return;
+      // Native-only apps have no Safari fallback; show install help instead of a dead URL.
+      if (item.iosNativeOnly) {
+        showInstallModal(item, {
+          title: item.name || "Uygulama",
+          body:
+            item.iosHelp ||
+            "Bu uygulama iPhone tarayıcısında çalışmaz. Kurulu native sürüm gerekir.",
+          installLabel: "iOS kurulum sayfası",
+          hideInstall: !item.iosInstallUrl,
+          hideWeb: true,
+        });
+        return;
       }
+      if (fallback) openUrl(fallback);
     }, 1200);
     return true;
   }
@@ -150,8 +162,9 @@
   async function launchItem(item) {
     if (!item) return;
 
-    // Android: native APK varsa aç; yoksa kurulum kısayolu (web-only / oyunlar hariç)
-    if (isCapacitor() && item.packageId && item.installUrl && item.preferNative !== false) {
+    // Android: kuruluysa native aç; değilse oyun/web yedek veya kurulum.
+    // packageId yeterli — installUrl olmasa da yüklü uygulamayı aç.
+    if (isCapacitor() && item.packageId && item.preferNative !== false) {
       var installed = await canLaunchPackage(item.packageId);
       if (installed) {
         var ok = await launchPackage(item.packageId);
@@ -162,11 +175,17 @@
         await openUrl(item.url);
         return;
       }
-      showInstallModal(item);
-      return;
+      if (item.installUrl) {
+        showInstallModal(item);
+        return;
+      }
+      if (item.url) {
+        await openUrl(item.url);
+        return;
+      }
     }
 
-    // iPhone: native scheme (RideAtlas / DayAtlas / MedyaAtlas)
+    // iPhone: native scheme varsa önce kurulu uygulamayı dene
     if (!isCapacitor() && isIos() && item.iosScheme && item.preferNative !== false) {
       if (launchIosNative(item)) return;
     }
