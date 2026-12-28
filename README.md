@@ -37,14 +37,16 @@ Android hub APK açılışta GitHub Releases’i kontrol eder (`hub-v*` + `Atlas
 Yeni sürüm varsa MedyaAtlas tarzı diyalog → indir → kur. Elle:
 **Güncellemeyi kontrol et**.
 
-Sabit indirme linki (sürüm numarası yok):  
+Sabit indirme linki:
 https://github.com/alid67-git/AtlasHub/releases/download/android-latest/AtlasHub.apk
 
-> **Önemli:** Web (`docs/` / GitHub Pages) anında güncellenir; Android APK ise
-> yalnızca yeni bir **Release** (`hub-vX.Y.Z` + `AtlasHub.apk`, ayrıca `android-latest`
-> güncellenir) yayınlanınca güncelleme görür. `www/version.json` yükseltip APK
-> release etmezseniz telefon eski menüyü gösterir ama “Güncelsin” der — çünkü
-> son yayınlanan APK hâlâ o sürüm.
+> **Önemli:** Her yeni sürümde web ile birlikte APK da güncellenir.
+> `hub-vX.Y.Z` release + `AtlasHub.apk` yayınlanır ve `android-latest` aynı APK ile yenilenir.
+> Yalnızca `www/version.json` yükseltmek yetmez; telefon eski APK’da kalır.
 
-Menü: `www/app-config.js` · Pages: `docs/` · sürüm: `www/version.json`  
+Menü: `www/app-config.js` · Pages: `docs/` · sürüm: `www/version.json`
+
+iPhone Hub: Citygate Safari’de giriş yapamaz (yalnızca kurulu uygulama). Cudy B2B henüz canlı panel adresine bağlı değil. BankAtlas Grok Build kimliği ister; Safari’de kimlik yoksa API 401 döner.
+
+RideAtlas / DayAtlas / MedyaAtlas: native uygulama yoksa Hub `rideatlas://` gibi özel adresi Safari’ye vermez; web sürümünü açar. Aksi halde Safari “adres geçersiz” der.  
 Android `versionName` / `versionCode`: `android/app/build.gradle` (version.json ile aynı tut).

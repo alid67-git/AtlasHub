@@ -1,5 +1,5 @@
 window.ATLAS_HUB = {
-  version: "1.3.6",
+  version: "1.3.11",
   githubOwner: "alid67-git",
   githubRepo: "AtlasHub",
   releaseTagPrefix: "hub-v",
@@ -15,6 +15,8 @@ window.ATLAS_HUB = {
       icon: "assets/apps/rideatlas.png",
       packageId: "com.rideatlas.rideatlas",
       installUrl: "https://github.com/alid67-git/RideAtlas/releases/download/android-latest/RideAtlas.apk",
+      iosScheme: "rideatlas://",
+      iosInstallUrl: "https://alid67-git.github.io/RideAtlas/install-adhoc.html",
     },
     {
       id: "dayatlas",
@@ -24,6 +26,8 @@ window.ATLAS_HUB = {
       icon: "assets/apps/dayatlas.png",
       packageId: "com.dayatlas.app",
       installUrl: "https://github.com/alid67-git/DayAtlas/releases/download/android-latest/DayAtlas.apk",
+      iosScheme: "dayatlas://",
+      iosInstallUrl: "https://alid67-git.github.io/DayAtlas/install-adhoc.html",
     },
     {
       id: "medyaatlas",
@@ -32,7 +36,8 @@ window.ATLAS_HUB = {
       url: "https://alid67-git.github.io/MedyaAtlas/",
       icon: "assets/apps/medyaatlas.png",
       packageId: "com.medyaatlas.medyaatlas_mobile",
-      installUrl: "https://github.com/alid67-git/MedyaAtlas/releases/download/v1.0.111/MedyaAtlas.apk",
+      installUrl: "https://github.com/alid67-git/MedyaAtlas/releases/download/android-latest/MedyaAtlas.apk",
+      iosScheme: "medyaatlas://",
     },
     {
       id: "expenseatlas",
@@ -42,6 +47,26 @@ window.ATLAS_HUB = {
       icon: "assets/apps/expenseatlas.png",
       packageId: "app.expenseatlas",
       installUrl: "https://github.com/alid67-git/expenseAtlas/releases/download/apk-v1.0.19/ExpenseAtlas-1.0.19.apk",
+    },
+    {
+      id: "bankatlas",
+      name: "BankAtlas",
+      blurb: "Ekstre · kart · rapor",
+      url: "https://bank-atlas-tau.vercel.app/",
+      icon: "assets/apps/bankatlas.png",
+    },
+    {
+      id: "citygate",
+      name: "Citygate P111",
+      blurb: "Kira · doluluk · ödeme",
+      url: "https://github.com/alid67-git/CityGate-House-Rent/releases/latest",
+      icon: "assets/apps/citygate.png",
+      packageId: "com.alidincer.citygatep111",
+      installUrl: "https://github.com/alid67-git/CityGate-House-Rent/releases/latest/download/CitygateP111.apk",
+      iosNativeOnly: true,
+      iosInstallUrl: "https://github.com/alid67-git/CityGate-House-Rent/releases",
+      iosHelp:
+        "Citygate iPhone Safari’de çalışmaz: Club Miracle girişi yalnızca kurulu uygulamada olur. iOS paketi imzasız IPA’dır; Sideloadly veya AltStore ile yüklemeniz gerekir.",
     },
     {
       id: "kolay-dil",
@@ -89,6 +114,24 @@ window.ATLAS_HUB = {
       url: "https://www.cudyturkiye.com",
       mark: "CT",
       tone: "",
+    },
+    {
+      id: "cudy-budget",
+      name: "Cudy Bütçe",
+      blurb: "Pazarlama bütçesi",
+      url: "https://cudy-marketing-budget.vercel.app/",
+      icon: "assets/apps/cudybudget.png",
+    },
+    {
+      id: "cudy-b2b",
+      name: "Cudy B2B",
+      blurb: "Toptancı stok · fiyat",
+      url: "https://github.com/alid67-git/cudyB2BPlatform",
+      mark: "B2",
+      tone: "sky",
+      iosUnavailable: true,
+      iosHelp:
+        "Cudy B2B paneli henüz iPhone’dan açılacak canlı adrese bağlı değil. Hub şu an özel GitHub deposuna gidiyor; Safari orada 404 görür. Panel yayınlanınca bu kutu o adresi açacak.",
     },
     {
       id: "gpx-edit",
