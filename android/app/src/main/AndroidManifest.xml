@@ -46,6 +46,9 @@
         <package android:name="app.expenseatlas" />
         <package android:name="io.alid67.kolaydilogren" />
         <package android:name="com.dncr.games" />
+        <package android:name="com.alidincer.citygatep111" />
+        <package android:name="com.gpxedit.gpx_edit_app" />
+        <package android:name="com.datausageatlas.app" />
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="https" />
