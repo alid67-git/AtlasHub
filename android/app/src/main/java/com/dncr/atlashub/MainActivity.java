@@ -7,6 +7,7 @@ public class MainActivity extends BridgeActivity {
   @Override
   public void onCreate(Bundle savedInstanceState) {
     registerPlugin(HubApkPlugin.class);
+    registerPlugin(HubAppsPlugin.class);
     super.onCreate(savedInstanceState);
   }
 }

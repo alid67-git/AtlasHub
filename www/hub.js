@@ -48,26 +48,152 @@
     window.open(url, "_blank", "noopener");
   }
 
+  var INSTALL_KEY = "atlas_hub_installed_v1";
+  var installedMap = loadInstalledMap();
+
+  function loadInstalledMap() {
+    try {
+      var raw = localStorage.getItem(INSTALL_KEY);
+      var parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveInstalledMap() {
+    try {
+      localStorage.setItem(INSTALL_KEY, JSON.stringify(installedMap));
+    } catch (_) {}
+  }
+
+  function rememberInstalled(key, value) {
+    if (!key) return;
+    installedMap[key] = !!value;
+    saveInstalledMap();
+  }
+
+  function knownInstalled(key) {
+    return !!(key && installedMap[key]);
+  }
+
+  function hubAppsPlugin() {
+    try {
+      var C = window.Capacitor;
+      if (!C || !isCapacitor()) return null;
+      if (C.Plugins && C.Plugins.HubApps) return C.Plugins.HubApps;
+      if (typeof C.registerPlugin === "function") return C.registerPlugin("HubApps");
+    } catch (_) {}
+    return null;
+  }
+
+  function allNativeItems() {
+    var lists = [cfg.apps, cfg.tools, cfg.wipTools, cfg.games];
+    var out = [];
+    lists.forEach(function (list) {
+      (list || []).forEach(function (item) {
+        if (item && (item.packageId || item.iosScheme)) out.push(item);
+      });
+    });
+    return out;
+  }
+
+  function uniquePackageIds() {
+    var seen = {};
+    var ids = [];
+    allNativeItems().forEach(function (item) {
+      if (item.packageId && !seen[item.packageId]) {
+        seen[item.packageId] = true;
+        ids.push(item.packageId);
+      }
+    });
+    return ids;
+  }
+
   // Capacitor AppLauncher Android: url = ham paket adı (ör. com.rideatlas.rideatlas).
   // "package:" öneki getPackageInfo’yu bozar → her zaman “kurulu değil” görünür.
   async function canLaunchPackage(packageId) {
-    if (!packageId || !isCapacitor() || !plugins().AppLauncher) return false;
+    if (!packageId || !isCapacitor()) return false;
+    var hubApps = hubAppsPlugin();
+    if (hubApps && typeof hubApps.scan === "function") {
+      try {
+        var scanned = await hubApps.scan({ packages: [packageId] });
+        var map = (scanned && scanned.installed) || {};
+        var yes = !!map[packageId];
+        rememberInstalled(packageId, yes);
+        return yes;
+      } catch (_) {}
+    }
+    if (!plugins().AppLauncher) return knownInstalled(packageId);
     try {
       var res = await plugins().AppLauncher.canOpenUrl({ url: packageId });
-      return !!(res && res.value);
+      var ok = !!(res && res.value);
+      rememberInstalled(packageId, ok);
+      return ok;
     } catch (_) {
-      return false;
+      return knownInstalled(packageId);
     }
   }
 
   async function launchPackage(packageId) {
-    if (!packageId || !plugins().AppLauncher) return false;
-    try {
-      var res = await plugins().AppLauncher.openUrl({ url: packageId });
-      return !!(res && res.completed);
-    } catch (_) {
-      return false;
+    if (!packageId) return false;
+    var hubApps = hubAppsPlugin();
+    if (hubApps && typeof hubApps.launch === "function") {
+      try {
+        var nativeRes = await hubApps.launch({ packageId: packageId });
+        if (nativeRes && nativeRes.completed) {
+          rememberInstalled(packageId, true);
+          return true;
+        }
+      } catch (_) {}
     }
+    // AppLauncher.openUrl paket adını tarayıcı URI’si gibi açabiliyor; yedek olarak kullanma.
+    return false;
+  }
+
+  async function refreshInstalledApps() {
+    if (isCapacitor()) {
+      var ids = uniquePackageIds();
+      var hubApps = hubAppsPlugin();
+      if (hubApps && typeof hubApps.scan === "function" && ids.length) {
+        try {
+          var scanned = await hubApps.scan({ packages: ids });
+          var map = (scanned && scanned.installed) || {};
+          ids.forEach(function (id) {
+            rememberInstalled(id, !!map[id]);
+          });
+          installedMap.hubVersion = cfg.version || "";
+          installedMap.scannedAt = Date.now();
+          saveInstalledMap();
+          return;
+        } catch (_) {}
+      }
+      for (var i = 0; i < ids.length; i++) {
+        await canLaunchPackage(ids[i]);
+      }
+      installedMap.hubVersion = cfg.version || "";
+      installedMap.scannedAt = Date.now();
+      saveInstalledMap();
+    }
+  }
+
+  function isAndroidBrowser() {
+    return !isIos() && /Android/i.test(navigator.userAgent || "");
+  }
+
+  function launchAndroidIntent(item) {
+    if (!item || !item.packageId) return false;
+    var fallback = item.url || item.installUrl || "";
+    var intent =
+      "intent:#Intent;action=android.intent.action.MAIN;" +
+      "category=android.intent.category.LAUNCHER;" +
+      "package=" +
+      item.packageId +
+      ";" +
+      (fallback ? "S.browser_fallback_url=" + encodeURIComponent(fallback) + ";" : "") +
+      "end";
+    window.location.href = intent;
+    return true;
   }
 
   function showInstallModal(item, opts) {
@@ -112,36 +238,44 @@
     return s;
   }
 
-  /** iPhone Safari/PWA: try native app in a hidden frame; never send Safari
-   *  the custom scheme as a top-level address. Missing apps then show
-   *  “adres geçersiz”. Fallback is the https web app. */
+  /** iPhone Safari/PWA: user tap opens the custom scheme. If the app is
+   *  installed, Hub remembers it and next time opens the app again.
+   *  Hidden iframe often never leaves Safari, so installed apps fell back
+   *  to the website. */
   function launchIosNative(item) {
     var scheme = normalizeScheme(item.iosScheme);
     if (!scheme) return false;
     var fallback = item.url || item.iosInstallUrl;
+    var key = item.id || item.iosScheme;
     var left = false;
     function markLeft() {
       left = true;
+      rememberInstalled(key, true);
     }
     document.addEventListener("visibilitychange", markLeft);
     window.addEventListener("pagehide", markLeft);
     try {
-      var iframe = document.createElement("iframe");
-      iframe.setAttribute("aria-hidden", "true");
-      iframe.style.cssText = "display:none;width:0;height:0;border:0;position:absolute";
-      iframe.src = scheme;
-      document.body.appendChild(iframe);
+      var a = document.createElement("a");
+      a.href = scheme;
+      a.rel = "noopener";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
       setTimeout(function () {
         try {
-          if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+          if (a.parentNode) a.parentNode.removeChild(a);
         } catch (_) {}
-      }, 2000);
-    } catch (_) {}
+      }, 1500);
+    } catch (_) {
+      try {
+        window.location.href = scheme;
+      } catch (__) {}
+    }
     setTimeout(function () {
       document.removeEventListener("visibilitychange", markLeft);
       window.removeEventListener("pagehide", markLeft);
       if (left || document.hidden) return;
-      // Native-only apps have no Safari fallback; show install help instead of a dead URL.
+      rememberInstalled(key, false);
       if (item.iosNativeOnly) {
         showInstallModal(item, {
           title: item.name || "Uygulama",
@@ -155,22 +289,20 @@
         return;
       }
       if (fallback) openUrl(fallback);
-    }, 1200);
+    }, knownInstalled(key) ? 2200 : 1400);
     return true;
   }
 
   async function launchItem(item) {
     if (!item) return;
 
-    // Android: kuruluysa native aç; değilse oyun/web yedek veya kurulum.
-    // packageId yeterli — installUrl olmasa da yüklü uygulamayı aç.
+    // Android Hub APK: önce tara, kuruluysa uygulamayı aç; Safari/Chrome’a düşme.
     if (isCapacitor() && item.packageId && item.preferNative !== false) {
       var installed = await canLaunchPackage(item.packageId);
       if (installed) {
         var ok = await launchPackage(item.packageId);
         if (ok) return;
       }
-      // Oyunlar web’de de çalışır — kurulu değilse siteyi aç
       if (item.kind === "game" && item.url) {
         await openUrl(item.url);
         return;
@@ -185,7 +317,12 @@
       }
     }
 
-    // iPhone: native scheme varsa önce kurulu uygulamayı dene
+    // Android tarayıcı / PWA: yüklü uygulamayı intent ile aç, yoksa web.
+    if (!isCapacitor() && isAndroidBrowser() && item.packageId && item.preferNative !== false) {
+      if (launchAndroidIntent(item)) return;
+    }
+
+    // iPhone: scheme varsa önce kurulu uygulamayı dene; sonucu hafızaya yaz.
     if (!isCapacitor() && isIos() && item.iosScheme && item.preferNative !== false) {
       if (launchIosNative(item)) return;
     }
@@ -276,6 +413,14 @@
   fill("tools-grid", withKind(cfg.tools, "tool"), "tool");
   fill("wip-tools-grid", withKind(cfg.wipTools, "tool"), "tool");
   fill("games-grid", withKind(cfg.games, "game"), "game");
+
+  refreshInstalledApps();
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) refreshInstalledApps();
+  });
+  window.addEventListener("pageshow", function () {
+    refreshInstalledApps();
+  });
 
   var btnInstall = document.getElementById("btn-install");
   var btnWeb = document.getElementById("btn-open-web");
