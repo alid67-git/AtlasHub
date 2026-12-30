@@ -1,5 +1,5 @@
 window.ATLAS_HUB = {
-  version: "1.3.13",
+  version: "1.3.14",
   githubOwner: "alid67-git",
   githubRepo: "AtlasHub",
   releaseTagPrefix: "hub-v",
@@ -68,6 +68,20 @@ window.ATLAS_HUB = {
       blurb: "Tahlil · aile takibi",
       url: "https://saglik-takip-seven.vercel.app/",
       icon: "assets/apps/saglik.png",
+    },
+    {
+      id: "dosya-indirici",
+      name: "Dosya İndirici",
+      blurb: "Dosya · video indir",
+      url: "dosya-indirici.html",
+      icon: "assets/apps/dosyaindirici.png",
+      packageId: "app.indirici",
+      installUrl: "https://github.com/alid67-git/AtlasHub/releases/download/dosya-indirici/DosyaIndirici.apk",
+      iosScheme: "dosyaindirici://",
+      iosNativeOnly: true,
+      iosInstallUrl: "dosya-indirici.html",
+      iosHelp:
+        "Dosya İndirici iPhone tarayıcısında çalışmaz. Uygulama kuruluysa Hub onu açar; değilse Sideloadly ile IPA yüklemeniz gerekir.",
     },
     {
       id: "bankatlas",
