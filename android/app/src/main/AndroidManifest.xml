@@ -49,6 +49,7 @@
         <package android:name="com.alidincer.citygatep111" />
         <package android:name="com.gpxedit.gpx_edit_app" />
         <package android:name="com.datausageatlas.app" />
+        <package android:name="app.indirici" />
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="https" />
