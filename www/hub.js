@@ -3,21 +3,30 @@
   var pendingItem = null;
 
   function setAppHeight() {
-    var h =
-      (window.visualViewport && window.visualViewport.height) ||
-      window.innerHeight ||
-      document.documentElement.clientHeight;
+    var inner = window.innerHeight || document.documentElement.clientHeight || 0;
+    var visual =
+      window.visualViewport && window.visualViewport.height
+        ? window.visualViewport.height
+        : 0;
+    // iPhone bazen ilk anda kısa visualViewport.height verir; koyu kabuk
+    // yarıda kesilir, altı beyaz kalır. Ekrandan belirgin kısa ölçüyü kullanma.
+    var h = Math.max(inner, visual);
+    if (visual && inner && visual < inner - 120) h = inner;
     if (!h) return;
     document.documentElement.style.setProperty("--app-height", Math.round(h) + "px");
   }
   setAppHeight();
   window.addEventListener("resize", setAppHeight);
+  window.addEventListener("pageshow", setAppHeight);
   window.addEventListener("orientationchange", function () {
     setTimeout(setAppHeight, 120);
+    setTimeout(setAppHeight, 400);
   });
   if (window.visualViewport) {
     window.visualViewport.addEventListener("resize", setAppHeight);
   }
+  setTimeout(setAppHeight, 250);
+  setTimeout(setAppHeight, 900);
 
   var ver = document.getElementById("hub-ver");
   if (ver) ver.textContent = "v" + cfg.version;
