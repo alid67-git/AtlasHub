@@ -1,5 +1,5 @@
 window.ATLAS_HUB = {
-  version: "1.3.15",
+  version: "1.3.16",
   githubOwner: "alid67-git",
   githubRepo: "AtlasHub",
   releaseTagPrefix: "hub-v",
@@ -179,16 +179,16 @@ window.ATLAS_HUB = {
       mark: "GX",
       tone: "sky",
     },
-  ],
-  wipTools: [
     {
       id: "price-tracker",
       name: "Price Tracker",
-      blurb: "Fiyat izleme",
-      url: "https://github.com/alid67-git/Price_Tracker",
+      blurb: "Fiyat ara · rekabet",
+      url: "https://price-tracker-api-leyb.onrender.com/",
       mark: "PT",
       tone: "lime",
     },
+  ],
+  wipTools: [
     {
       id: "video-edit",
       name: "Video Edit",
