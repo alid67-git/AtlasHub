@@ -51,6 +51,7 @@
         <package android:name="com.datausageatlas.app" />
         <package android:name="app.indirici" />
         <package android:name="com.alidincer.tripatlas" />
+        <package android:name="com.rideatlas.gopro_remote" />
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="https" />
