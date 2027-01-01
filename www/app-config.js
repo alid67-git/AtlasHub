@@ -1,5 +1,5 @@
 window.ATLAS_HUB = {
-  version: "1.3.20",
+  version: "1.3.21",
   catalogUrl: "https://alid67-git.github.io/AtlasHub/catalog.json",
   githubOwner: "alid67-git",
   githubRepo: "AtlasHub",
@@ -199,12 +199,9 @@ window.ATLAS_HUB = {
       id: "cudy-b2b",
       name: "Cudy B2B",
       blurb: "Toptancı stok · fiyat",
-      url: "https://github.com/alid67-git/cudyB2BPlatform",
+      url: "https://toptanci-panel.apps.grok.bot",
       mark: "B2",
       tone: "sky",
-      iosUnavailable: true,
-      iosHelp:
-        "Cudy B2B paneli henüz iPhone’dan açılacak canlı adrese bağlı değil. Hub şu an özel GitHub deposuna gidiyor; Safari orada 404 görür. Panel yayınlanınca bu kutu o adresi açacak.",
     },
     {
       id: "gpx-edit",

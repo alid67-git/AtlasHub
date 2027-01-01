@@ -57,7 +57,7 @@ Menü kataloğu: `www/catalog.json` · yedek liste: `www/app-config.js` · Pages
 
 Hub açılışta `https://alid67-git.github.io/AtlasHub/catalog.json` okur. Yeni program eklemek için bu kataloğa kutu eklemek yeter; iPhone’da sayfa yenilenince görünür. Android’de kutu katalogdan gelir. Yeni Android paketinin kurulu görünmesi için paket adı Hub APK `queries` listesine de eklenmelidir.
 
-iPhone Hub: Citygate Safari’de giriş yapamaz (yalnızca kurulu uygulama). Cudy B2B henüz canlı panel adresine bağlı değil. BankAtlas Grok Build kimliği ister; Safari’de kimlik yoksa API 401 döner.
+iPhone Hub: Citygate Safari’de giriş yapamaz (yalnızca kurulu uygulama). Cudy B2B `https://toptanci-panel.apps.grok.bot` panelini açar. BankAtlas Grok Build kimliği ister; Safari’de kimlik yoksa API 401 döner.
 
 RideAtlas / DayAtlas / MedyaAtlas: native uygulama yoksa Hub `rideatlas://` gibi özel adresi Safari’ye vermez; web sürümünü açar. Aksi halde Safari “adres geçersiz” der.  
 Android `versionName` / `versionCode`: `android/app/build.gradle` (version.json ile aynı tut).
