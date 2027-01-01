@@ -1,5 +1,6 @@
 window.ATLAS_HUB = {
-  version: "1.3.16",
+  version: "1.3.20",
+  catalogUrl: "https://alid67-git.github.io/AtlasHub/catalog.json",
   githubOwner: "alid67-git",
   githubRepo: "AtlasHub",
   releaseTagPrefix: "hub-v",
@@ -17,6 +18,13 @@ window.ATLAS_HUB = {
       installUrl: "https://github.com/alid67-git/RideAtlas/releases/download/android-latest/RideAtlas.apk",
       iosScheme: "rideatlas://",
       iosInstallUrl: "https://alid67-git.github.io/RideAtlas/install-adhoc.html",
+      iosUpdate: {
+        kind: "adhoc",
+        githubOwner: "alid67-git",
+        githubRepo: "RideAtlas",
+        releaseTag: "ios-adhoc-latest",
+        assetName: "RideAtlas.ipa",
+      },
     },
     {
       id: "dayatlas",
@@ -28,6 +36,10 @@ window.ATLAS_HUB = {
       installUrl: "https://github.com/alid67-git/DayAtlas/releases/download/android-latest/DayAtlas.apk",
       iosScheme: "dayatlas://",
       iosInstallUrl: "https://alid67-git.github.io/DayAtlas/install-adhoc.html",
+      iosUpdate: {
+        kind: "adhoc",
+        versionUrl: "https://alid67-git.github.io/DayAtlas/install-adhoc.html",
+      },
     },
     {
       id: "medyaatlas",
@@ -38,6 +50,11 @@ window.ATLAS_HUB = {
       packageId: "com.medyaatlas.medyaatlas_mobile",
       installUrl: "https://github.com/alid67-git/MedyaAtlas/releases/download/android-latest/MedyaAtlas.apk",
       iosScheme: "medyaatlas://",
+      iosInstallUrl: "https://alid67-git.github.io/MedyaAtlas/install-adhoc.html",
+      iosUpdate: {
+        kind: "adhoc",
+        versionUrl: "https://alid67-git.github.io/MedyaAtlas/install-adhoc.html",
+      },
     },
     {
       id: "expenseatlas",
@@ -59,6 +76,13 @@ window.ATLAS_HUB = {
       iosScheme: "datausageatlas://",
       iosNativeOnly: true,
       iosInstallUrl: "data-usage.html",
+      iosUpdate: {
+        kind: "sideload",
+        githubOwner: "alid67-git",
+        githubRepo: "data-usage-atlas-indir",
+        releaseTag: "ios-latest",
+        assetName: "DataUsageAtlas.ipa",
+      },
       iosHelp:
         "Data Usage Atlas iPhone tarayıcısında çalışmaz. Uygulama kuruluysa Hub onu açar; değilse Sideloadly ile IPA yüklemeniz gerekir.",
     },
@@ -71,7 +95,7 @@ window.ATLAS_HUB = {
     },
     {
       id: "dosya-indirici",
-      name: "Dosya İndirici",
+      name: "Downloader Atlas",
       blurb: "Dosya · video indir",
       url: "dosya-indirici.html",
       icon: "assets/apps/dosyaindirici.png",
@@ -80,8 +104,15 @@ window.ATLAS_HUB = {
       iosScheme: "dosyaindirici://",
       iosNativeOnly: true,
       iosInstallUrl: "dosya-indirici.html",
+      iosUpdate: {
+        kind: "sideload",
+        githubOwner: "alid67-git",
+        githubRepo: "AtlasHub",
+        releaseTag: "dosya-indirici",
+        assetName: "DosyaIndirici.ipa",
+      },
       iosHelp:
-        "Dosya İndirici iPhone tarayıcısında çalışmaz. Uygulama kuruluysa Hub onu açar; değilse Sideloadly ile IPA yüklemeniz gerekir.",
+        "Downloader Atlas iPhone tarayıcısında çalışmaz. Uygulama kuruluysa Hub onu açar; değilse Sideloadly ile IPA yüklemeniz gerekir.",
     },
     {
       id: "bankatlas",
@@ -99,7 +130,14 @@ window.ATLAS_HUB = {
       packageId: "com.alidincer.citygatep111",
       installUrl: "https://github.com/alid67-git/CityGate-House-Rent/releases/download/android-latest/CitygateP111.apk",
       iosNativeOnly: true,
-      iosInstallUrl: "https://github.com/alid67-git/CityGate-House-Rent/releases",
+      iosInstallUrl: "citygate.html",
+      iosUpdate: {
+        kind: "sideload",
+        githubOwner: "alid67-git",
+        githubRepo: "CityGate-House-Rent",
+        scanReleases: true,
+        assetSuffix: ".ipa",
+      },
       iosHelp:
         "Citygate iPhone Safari’de çalışmaz: Club Miracle girişi yalnızca kurulu uygulamada olur. iOS paketi imzasız IPA’dır; Sideloadly veya AltStore ile yüklemeniz gerekir.",
     },

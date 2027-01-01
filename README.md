@@ -37,6 +37,15 @@ Android hub APK açılışta GitHub Releases’i kontrol eder (`hub-v*` + `Atlas
 Yeni sürüm varsa MedyaAtlas tarzı diyalog → indir → kur. Elle:
 **Güncellemeyi kontrol et**.
 
+iPhone Hub, MedyaAtlas gibi Ad Hoc kurulum sayfalarını kontrol eder
+(RideAtlas / DayAtlas / MedyaAtlas). Yeni IPA varsa diyalog çıkar → Safari’de
+**Yükle**. Data Usage / Downloader Atlas / Citygate Sideloadly IPA’sı değişince
+aynı diyalog IPA indirme sayfasını açar. Hub’un kendisi Safari’de sayfa
+yenilemeyle güncellenir.
+
+Android Hub, kurulu uygulamaların `versionName` değerini GitHub’daki son APK
+ile karşılaştırır (Citygate, GPX Edit, Kolay Dil, DNCR Games ve diğer GitHub APK’ları).
+
 Sabit indirme linki:
 https://github.com/alid67-git/AtlasHub/releases/download/android-latest/AtlasHub.apk
 
@@ -44,7 +53,9 @@ https://github.com/alid67-git/AtlasHub/releases/download/android-latest/AtlasHub
 > `hub-vX.Y.Z` release + `AtlasHub.apk` yayınlanır ve `android-latest` aynı APK ile yenilenir.
 > Yalnızca `www/version.json` yükseltmek yetmez; telefon eski APK’da kalır.
 
-Menü: `www/app-config.js` · Pages: `docs/` · sürüm: `www/version.json`
+Menü kataloğu: `www/catalog.json` · yedek liste: `www/app-config.js` · Pages: `docs/` · sürüm: `www/version.json`
+
+Hub açılışta `https://alid67-git.github.io/AtlasHub/catalog.json` okur. Yeni program eklemek için bu kataloğa kutu eklemek yeter; iPhone’da sayfa yenilenince görünür. Android’de kutu katalogdan gelir. Yeni Android paketinin kurulu görünmesi için paket adı Hub APK `queries` listesine de eklenmelidir.
 
 iPhone Hub: Citygate Safari’de giriş yapamaz (yalnızca kurulu uygulama). Cudy B2B henüz canlı panel adresine bağlı değil. BankAtlas Grok Build kimliği ister; Safari’de kimlik yoksa API 401 döner.
 
