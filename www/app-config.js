@@ -1,5 +1,5 @@
 window.ATLAS_HUB = {
-  version: "1.3.23",
+  version: "1.3.24",
   catalogUrl: "https://alid67-git.github.io/AtlasHub/catalog.json",
   githubOwner: "alid67-git",
   githubRepo: "AtlasHub",
@@ -212,7 +212,7 @@ window.ATLAS_HUB = {
       id: "cudy-b2b",
       name: "Stock Atlas",
       blurb: "Toptancı stok · fiyat",
-      url: "https://toptanci-panel.apps.grok.bot",
+      url: "https://stock-atlas.apps.grok.bot",
       icon: "assets/apps/stockatlas.png",
       mark: "SA",
       tone: "sky",
