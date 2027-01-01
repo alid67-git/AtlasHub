@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T13:06:29.888Z",
+  "updatedAt": "2027-01-01T13:18:12.076Z",
   "apps": [
     {
       "id": "rideatlas",
@@ -189,11 +189,9 @@
       "id": "cudy-b2b",
       "name": "Cudy B2B",
       "blurb": "Toptancı stok · fiyat",
-      "url": "https://github.com/alid67-git/cudyB2BPlatform",
+      "url": "https://toptanci-panel.apps.grok.bot",
       "mark": "B2",
-      "tone": "sky",
-      "iosUnavailable": true,
-      "iosHelp": "Cudy B2B paneli henüz iPhone’dan açılacak canlı adrese bağlı değil. Hub şu an özel GitHub deposuna gidiyor; Safari orada 404 görür. Panel yayınlanınca bu kutu o adresi açacak."
+      "tone": "sky"
     },
     {
       "id": "gpx-edit",
