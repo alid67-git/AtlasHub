@@ -439,6 +439,33 @@
       line-height: 1.45;
       white-space: pre-line;
     }
+    .hub-ios-update-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin: 0 0 1rem;
+    }
+    .hub-ios-update-list[hidden] { display: none !important; }
+    .hub-ios-update-item {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: rgba(14, 36, 44, 0.72);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      cursor: pointer;
+    }
+    .hub-ios-update-item span {
+      display: block;
+      margin-top: 0.2rem;
+      font-weight: 500;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
     .hub-modal-actions {
       display: flex;
       flex-direction: column;
@@ -549,6 +576,7 @@
     <div class="hub-modal-card">
       <h2 id="hub-update-title">Yeni sürüm hazır</h2>
       <p id="hub-update-body"></p>
+      <div id="hub-ios-update-list" class="hub-ios-update-list" hidden></div>
       <div class="hub-modal-actions">
         <button type="button" class="hub-btn-primary" id="btn-hub-update-now">Şimdi güncelle</button>
         <button type="button" class="hub-btn-ghost" id="btn-hub-update-later">Daha sonra</button>
