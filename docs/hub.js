@@ -418,10 +418,45 @@
     });
   }
 
-  fill("apps-grid", withKind(cfg.apps, "app"), "app");
-  fill("tools-grid", withKind(cfg.tools, "tool"), "tool");
-  fill("wip-tools-grid", withKind(cfg.wipTools, "tool"), "tool");
-  fill("games-grid", withKind(cfg.games, "game"), "game");
+  function renderCatalog() {
+    fill("apps-grid", withKind(cfg.apps, "app"), "app");
+    fill("tools-grid", withKind(cfg.tools, "tool"), "tool");
+    fill("wip-tools-grid", withKind(cfg.wipTools, "tool"), "tool");
+    fill("games-grid", withKind(cfg.games, "game"), "game");
+  }
+
+  function applyCatalog(catalog) {
+    if (!catalog || typeof catalog !== "object") return;
+    if (Array.isArray(catalog.apps)) cfg.apps = catalog.apps;
+    if (Array.isArray(catalog.tools)) cfg.tools = catalog.tools;
+    if (Array.isArray(catalog.wipTools)) cfg.wipTools = catalog.wipTools;
+    if (Array.isArray(catalog.games)) cfg.games = catalog.games;
+    window.ATLAS_HUB = cfg;
+  }
+
+  async function readJson(url) {
+    var res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error("catalog " + res.status);
+    return res.json();
+  }
+
+  async function loadCatalog() {
+    var remote = cfg.catalogUrl || "https://alid67-git.github.io/AtlasHub/catalog.json";
+    var stamp = remote + (remote.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now();
+    try {
+      applyCatalog(await readJson(stamp));
+      return;
+    } catch (_) {}
+    try {
+      applyCatalog(await readJson("catalog.json?t=" + Date.now()));
+    } catch (_) {}
+  }
+
+  renderCatalog();
+  loadCatalog().then(function () {
+    renderCatalog();
+    refreshInstalledApps();
+  });
 
   refreshInstalledApps();
   document.addEventListener("visibilitychange", function () {

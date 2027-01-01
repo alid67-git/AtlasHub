@@ -1,5 +1,6 @@
 window.ATLAS_HUB = {
-  version: "1.3.16",
+  version: "1.3.19",
+  catalogUrl: "https://alid67-git.github.io/AtlasHub/catalog.json",
   githubOwner: "alid67-git",
   githubRepo: "AtlasHub",
   releaseTagPrefix: "hub-v",
