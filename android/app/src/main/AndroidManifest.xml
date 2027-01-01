@@ -50,6 +50,7 @@
         <package android:name="com.gpxedit.gpx_edit_app" />
         <package android:name="com.datausageatlas.app" />
         <package android:name="app.indirici" />
+        <package android:name="com.alidincer.tripatlas" />
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="https" />

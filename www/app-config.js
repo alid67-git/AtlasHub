@@ -1,5 +1,5 @@
 window.ATLAS_HUB = {
-  version: "1.3.22",
+  version: "1.3.23",
   catalogUrl: "https://alid67-git.github.io/AtlasHub/catalog.json",
   githubOwner: "alid67-git",
   githubRepo: "AtlasHub",
@@ -177,6 +177,18 @@ window.ATLAS_HUB = {
       blurb: "ucuzbilet.online",
       url: "https://www.ucuzbilet.online/",
       icon: "assets/apps/ucuzbilet.png",
+    },
+    {
+      id: "trip-atlas",
+      name: "Trip Atlas",
+      blurb: "Seyahat geçmişi · harita",
+      url: "https://alid67-git.github.io/AtlasHub/trip-atlas.html",
+      icon: "assets/apps/tripatlas.png",
+      packageId: "com.alidincer.tripatlas",
+      installUrl: "https://github.com/alid67-git/Trip-Atlas/raw/derlemeler/TripAtlas.apk",
+      iosNativeOnly: true,
+      iosInstallUrl: "https://alid67-git.github.io/AtlasHub/trip-atlas.html",
+      iosHelp: "Trip Atlas tarayıcıda çalışmaz. Kuruluysa ana ekrandan açın; değilse IPA’yı indirip Sideloadly ile yükleyin.",
     },
   ],
   tools: [

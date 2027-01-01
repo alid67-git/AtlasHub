@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T13:56:40.271Z",
+  "updatedAt": "2027-01-01T20:55:18.000Z",
   "apps": [
     {
       "id": "rideatlas",
@@ -167,6 +167,18 @@
       "blurb": "ucuzbilet.online",
       "url": "https://www.ucuzbilet.online/",
       "icon": "assets/apps/ucuzbilet.png"
+    },
+    {
+      "id": "trip-atlas",
+      "name": "Trip Atlas",
+      "blurb": "Seyahat geçmişi · harita",
+      "url": "https://alid67-git.github.io/AtlasHub/trip-atlas.html",
+      "icon": "assets/apps/tripatlas.png",
+      "packageId": "com.alidincer.tripatlas",
+      "installUrl": "https://github.com/alid67-git/Trip-Atlas/raw/derlemeler/TripAtlas.apk",
+      "iosNativeOnly": true,
+      "iosInstallUrl": "https://alid67-git.github.io/AtlasHub/trip-atlas.html",
+      "iosHelp": "Trip Atlas tarayıcıda çalışmaz. Kuruluysa ana ekrandan açın; değilse IPA’yı indirip Sideloadly ile yükleyin."
     }
   ],
   "tools": [
