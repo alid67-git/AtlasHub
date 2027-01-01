@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T13:18:12.076Z",
+  "updatedAt": "2027-01-01T13:56:40.271Z",
   "apps": [
     {
       "id": "rideatlas",
@@ -175,6 +175,7 @@
       "name": "Cudy Türkiye",
       "blurb": "www.cudyturkiye.com",
       "url": "https://www.cudyturkiye.com",
+      "icon": "assets/apps/cudy.png",
       "mark": "CT",
       "tone": ""
     },
@@ -190,6 +191,7 @@
       "name": "Cudy B2B",
       "blurb": "Toptancı stok · fiyat",
       "url": "https://toptanci-panel.apps.grok.bot",
+      "icon": "assets/apps/cudyb2b.png",
       "mark": "B2",
       "tone": "sky"
     },
@@ -209,6 +211,7 @@
       "name": "Price Tracker",
       "blurb": "Fiyat ara · rekabet",
       "url": "https://price-tracker-api-leyb.onrender.com/",
+      "icon": "assets/apps/pricetracker.png",
       "mark": "PT",
       "tone": "lime"
     }
@@ -219,6 +222,7 @@
       "name": "Video Edit",
       "blurb": "Video düzenleme",
       "url": "https://github.com/alid67-git/video-edit",
+      "icon": "assets/apps/videoedit.png",
       "mark": "VE",
       "tone": "rose"
     }
