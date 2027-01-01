@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T13:56:40.271Z",
+  "updatedAt": "2027-01-01T21:38:28.000Z",
   "apps": [
     {
       "id": "rideatlas",
@@ -167,6 +167,18 @@
       "blurb": "ucuzbilet.online",
       "url": "https://www.ucuzbilet.online/",
       "icon": "assets/apps/ucuzbilet.png"
+    },
+    {
+      "id": "trip-atlas",
+      "name": "Trip Atlas",
+      "blurb": "Seyahat geçmişi · harita",
+      "url": "https://alid67-git.github.io/AtlasHub/trip-atlas.html",
+      "icon": "assets/apps/tripatlas.png",
+      "packageId": "com.alidincer.tripatlas",
+      "installUrl": "https://github.com/alid67-git/Trip-Atlas/raw/derlemeler/TripAtlas.apk",
+      "iosNativeOnly": true,
+      "iosInstallUrl": "https://alid67-git.github.io/AtlasHub/trip-atlas.html",
+      "iosHelp": "Trip Atlas tarayıcıda çalışmaz. Kuruluysa ana ekrandan açın; değilse IPA’yı indirip Sideloadly ile yükleyin."
     }
   ],
   "tools": [
@@ -188,11 +200,11 @@
     },
     {
       "id": "cudy-b2b",
-      "name": "Cudy B2B",
+      "name": "Stock Atlas",
       "blurb": "Toptancı stok · fiyat",
       "url": "https://toptanci-panel.apps.grok.bot",
-      "icon": "assets/apps/cudyb2b.png",
-      "mark": "B2",
+      "icon": "assets/apps/stockatlas.png",
+      "mark": "SA",
       "tone": "sky"
     },
     {
@@ -205,6 +217,17 @@
       "installUrl": "https://github.com/alid67-git/GPX_Edit/releases/download/latest/app-release.apk",
       "mark": "GX",
       "tone": "sky"
+    },
+    {
+      "id": "gopro-remote",
+      "name": "GoPro Remote",
+      "blurb": "GoPro · Insta360 kumanda",
+      "url": "https://alid67-git.github.io/AtlasHub/gopro-remote.html",
+      "icon": "assets/apps/goproremote.png",
+      "packageId": "com.rideatlas.gopro_remote",
+      "installUrl": "https://github.com/alid67-git/RideAtlas/releases/download/gopro-remote-latest/GoProRemote.apk",
+      "iosUnavailable": true,
+      "iosHelp": "GoPro Remote şimdilik yalnızca Android’de çalışıyor. iPhone sürümü henüz yok."
     },
     {
       "id": "price-tracker",

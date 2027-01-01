@@ -1,5 +1,5 @@
 window.ATLAS_HUB = {
-  version: "1.3.22",
+  version: "1.3.23",
   catalogUrl: "https://alid67-git.github.io/AtlasHub/catalog.json",
   githubOwner: "alid67-git",
   githubRepo: "AtlasHub",
@@ -178,6 +178,18 @@ window.ATLAS_HUB = {
       url: "https://www.ucuzbilet.online/",
       icon: "assets/apps/ucuzbilet.png",
     },
+    {
+      id: "trip-atlas",
+      name: "Trip Atlas",
+      blurb: "Seyahat geçmişi · harita",
+      url: "https://alid67-git.github.io/AtlasHub/trip-atlas.html",
+      icon: "assets/apps/tripatlas.png",
+      packageId: "com.alidincer.tripatlas",
+      installUrl: "https://github.com/alid67-git/Trip-Atlas/raw/derlemeler/TripAtlas.apk",
+      iosNativeOnly: true,
+      iosInstallUrl: "https://alid67-git.github.io/AtlasHub/trip-atlas.html",
+      iosHelp: "Trip Atlas tarayıcıda çalışmaz. Kuruluysa ana ekrandan açın; değilse IPA’yı indirip Sideloadly ile yükleyin.",
+    },
   ],
   tools: [
     {
@@ -198,11 +210,11 @@ window.ATLAS_HUB = {
     },
     {
       id: "cudy-b2b",
-      name: "Cudy B2B",
+      name: "Stock Atlas",
       blurb: "Toptancı stok · fiyat",
       url: "https://toptanci-panel.apps.grok.bot",
-      icon: "assets/apps/cudyb2b.png",
-      mark: "B2",
+      icon: "assets/apps/stockatlas.png",
+      mark: "SA",
       tone: "sky",
     },
     {
@@ -215,6 +227,17 @@ window.ATLAS_HUB = {
       installUrl: "https://github.com/alid67-git/GPX_Edit/releases/download/latest/app-release.apk",
       mark: "GX",
       tone: "sky",
+    },
+    {
+      id: "gopro-remote",
+      name: "GoPro Remote",
+      blurb: "GoPro · Insta360 kumanda",
+      url: "https://alid67-git.github.io/AtlasHub/gopro-remote.html",
+      icon: "assets/apps/goproremote.png",
+      packageId: "com.rideatlas.gopro_remote",
+      installUrl: "https://github.com/alid67-git/RideAtlas/releases/download/gopro-remote-latest/GoProRemote.apk",
+      iosUnavailable: true,
+      iosHelp: "GoPro Remote şimdilik yalnızca Android’de çalışıyor. iPhone sürümü henüz yok.",
     },
     {
       id: "price-tracker",
