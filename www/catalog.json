@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T21:38:28.000Z",
+  "updatedAt": "2027-01-01T22:17:14.000Z",
   "apps": [
     {
       "id": "rideatlas",
@@ -202,7 +202,7 @@
       "id": "cudy-b2b",
       "name": "Stock Atlas",
       "blurb": "Toptancı stok · fiyat",
-      "url": "https://toptanci-panel.apps.grok.bot",
+      "url": "https://stock-atlas.apps.grok.bot",
       "icon": "assets/apps/stockatlas.png",
       "mark": "SA",
       "tone": "sky"
