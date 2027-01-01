@@ -1,5 +1,5 @@
 window.ATLAS_HUB = {
-  version: "1.3.17",
+  version: "1.3.18",
   githubOwner: "alid67-git",
   githubRepo: "AtlasHub",
   releaseTagPrefix: "hub-v",
@@ -94,7 +94,7 @@ window.ATLAS_HUB = {
     },
     {
       id: "dosya-indirici",
-      name: "Dosya İndirici",
+      name: "Downloader Atlas",
       blurb: "Dosya · video indir",
       url: "dosya-indirici.html",
       icon: "assets/apps/dosyaindirici.png",
@@ -111,7 +111,7 @@ window.ATLAS_HUB = {
         assetName: "DosyaIndirici.ipa",
       },
       iosHelp:
-        "Dosya İndirici iPhone tarayıcısında çalışmaz. Uygulama kuruluysa Hub onu açar; değilse Sideloadly ile IPA yüklemeniz gerekir.",
+        "Downloader Atlas iPhone tarayıcısında çalışmaz. Uygulama kuruluysa Hub onu açar; değilse Sideloadly ile IPA yüklemeniz gerekir.",
     },
     {
       id: "bankatlas",
@@ -129,7 +129,14 @@ window.ATLAS_HUB = {
       packageId: "com.alidincer.citygatep111",
       installUrl: "https://github.com/alid67-git/CityGate-House-Rent/releases/download/android-latest/CitygateP111.apk",
       iosNativeOnly: true,
-      iosInstallUrl: "https://github.com/alid67-git/CityGate-House-Rent/releases",
+      iosInstallUrl: "citygate.html",
+      iosUpdate: {
+        kind: "sideload",
+        githubOwner: "alid67-git",
+        githubRepo: "CityGate-House-Rent",
+        scanReleases: true,
+        assetSuffix: ".ipa",
+      },
       iosHelp:
         "Citygate iPhone Safari’de çalışmaz: Club Miracle girişi yalnızca kurulu uygulamada olur. iOS paketi imzasız IPA’dır; Sideloadly veya AltStore ile yüklemeniz gerekir.",
     },

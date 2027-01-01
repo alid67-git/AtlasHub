@@ -382,9 +382,62 @@
     };
   }
 
+  function pickAsset(assets, upd) {
+    var list = Array.isArray(assets) ? assets : [];
+    var i;
+    if (upd.assetName) {
+      for (i = 0; i < list.length; i++) {
+        if ((list[i].name || "") === upd.assetName) return list[i];
+      }
+    }
+    if (upd.assetSuffix) {
+      var suffix = String(upd.assetSuffix).toLowerCase();
+      for (i = 0; i < list.length; i++) {
+        var name = String(list[i].name || "").toLowerCase();
+        if (name.endsWith(suffix) && name.indexOf("unsigned") >= 0) return list[i];
+      }
+      for (i = 0; i < list.length; i++) {
+        if (String(list[i].name || "").toLowerCase().endsWith(suffix)) return list[i];
+      }
+    }
+    return null;
+  }
+
+  function releaseFingerprint(rel, asset) {
+    return (
+      (asset && (asset.digest || asset.updated_at || String(asset.id))) ||
+      (rel && rel.updated_at) ||
+      ""
+    );
+  }
+
   async function latestFromGithubAsset(upd) {
     var owner = upd.githubOwner || CFG.githubOwner || "alid67-git";
     var repo = upd.githubRepo;
+    var headers = { Accept: "application/vnd.github+json" };
+    if (upd.scanReleases) {
+      var listRes = await fetch(
+        "https://api.github.com/repos/" + owner + "/" + repo + "/releases?per_page=20",
+        { headers: headers, cache: "no-store" }
+      );
+      if (!listRes.ok) throw new Error("release-list " + listRes.status);
+      var list = await listRes.json();
+      if (!Array.isArray(list)) throw new Error("release-list");
+      for (var r = 0; r < list.length; r++) {
+        var relScan = list[r];
+        if (!relScan || relScan.draft) continue;
+        var assetScan = pickAsset(relScan.assets, upd);
+        if (!assetScan) continue;
+        return {
+          version: versionFromText(
+            (relScan.tag_name || "") + "\n" + (relScan.name || "") + "\n" + (relScan.body || "")
+          ),
+          fingerprint: releaseFingerprint(relScan, assetScan),
+          downloadUrl: assetScan.browser_download_url || "",
+        };
+      }
+      throw new Error("ipa-missing");
+    }
     var tag = upd.releaseTag;
     var url =
       "https://api.github.com/repos/" +
@@ -393,33 +446,147 @@
       repo +
       "/releases/tags/" +
       encodeURIComponent(tag);
-    var res = await fetch(url, {
-      headers: { Accept: "application/vnd.github+json" },
-      cache: "no-store",
-    });
+    var res = await fetch(url, { headers: headers, cache: "no-store" });
     if (!res.ok) throw new Error("release " + res.status);
     var rel = await res.json();
-    var assets = Array.isArray(rel.assets) ? rel.assets : [];
-    var asset = null;
-    for (var i = 0; i < assets.length; i++) {
-      if ((assets[i].name || "") === upd.assetName) {
-        asset = assets[i];
-        break;
+    var asset = pickAsset(rel.assets, upd);
+    return {
+      version: versionFromText((rel.tag_name || "") + "\n" + (rel.name || "") + "\n" + (rel.body || "")),
+      fingerprint: releaseFingerprint(rel, asset),
+      downloadUrl: (asset && asset.browser_download_url) || "",
+    };
+  }
+
+  function hubAppsPlugin() {
+    try {
+      var C = window.Capacitor;
+      if (!C || !C.isNativePlatform || !C.isNativePlatform()) return null;
+      if (C.Plugins && C.Plugins.HubApps) return C.Plugins.HubApps;
+      if (typeof C.registerPlugin === "function") return C.registerPlugin("HubApps");
+    } catch (_) {}
+    return null;
+  }
+
+  function androidTrackApps() {
+    var lists = [CFG.apps, CFG.tools, CFG.wipTools, CFG.games];
+    var out = [];
+    var seenPkg = {};
+    lists.forEach(function (list) {
+      (list || []).forEach(function (item) {
+        if (!item || !item.packageId || !item.installUrl) return;
+        if (seenPkg[item.packageId]) return;
+        var m = String(item.installUrl).match(
+          /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/releases\/download\/([^/]+)\/([^/?#]+)/i
+        );
+        if (!m) return;
+        seenPkg[item.packageId] = true;
+        out.push({
+          id: item.id,
+          name: item.name,
+          packageId: item.packageId,
+          installUrl: item.installUrl,
+          owner: m[1],
+          repo: m[2],
+          tag: m[3],
+          assetName: m[4],
+        });
+      });
+    });
+    return out;
+  }
+
+  async function installedAndroidVersions(packages) {
+    var plugin = hubAppsPlugin();
+    if (!plugin || typeof plugin.scan !== "function") return {};
+    try {
+      var scanned = await plugin.scan({ packages: packages });
+      return (scanned && scanned.versions) || {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  async function checkAndroidApps(opts) {
+    opts = opts || {};
+    var silent = !!opts.silent;
+    var apps = androidTrackApps();
+    if (!apps.length) return { status: "none" };
+    var versions = await installedAndroidVersions(
+      apps.map(function (a) {
+        return a.packageId;
+      })
+    );
+    var updates = [];
+    for (var i = 0; i < apps.length; i++) {
+      var app = apps[i];
+      var current = versions[app.packageId];
+      if (!current) continue;
+      try {
+        var latest = await latestFromGithubAsset({
+          githubOwner: app.owner,
+          githubRepo: app.repo,
+          releaseTag: app.tag,
+          assetName: app.assetName,
+        });
+        if (!latest || !latest.version) continue;
+        if (compareVersions(latest.version, current) > 0) {
+          updates.push({
+            id: app.id,
+            name: app.name,
+            version: latest.version,
+            current: current,
+            installUrl: app.installUrl,
+            kind: "android",
+          });
+        }
+      } catch (err) {
+        console.warn("Android app update check failed", app.id, err);
       }
     }
-    if (!asset && assets.length) asset = assets[0];
-    var fingerprint =
-      (asset && (asset.digest || asset.updated_at || String(asset.id))) ||
-      rel.updated_at ||
-      "";
-    var ver = versionFromText((rel.name || "") + "\n" + (rel.body || ""));
-    return { version: ver, fingerprint: fingerprint };
+    if (!updates.length) return { status: "up-to-date" };
+    showAndroidAppsModal(updates);
+    return { status: "available", items: updates };
+  }
+
+  function showAndroidAppsModal(items) {
+    pending = { mode: "android-apps", items: items };
+    var modal = $("hub-update-modal");
+    var body = $("hub-update-body");
+    var list = $("hub-ios-update-list");
+    var btnNow = $("btn-hub-update-now");
+    var title = $("hub-update-title");
+    if (!modal || !body) return;
+    if (title) title.textContent = "Uygulama güncellemesi";
+    body.textContent = "Kurulu uygulamalarda yeni APK var. İndirip kurunca güncellenir.";
+    if (btnNow) btnNow.hidden = true;
+    if (list) {
+      list.innerHTML = "";
+      items.forEach(function (row) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hub-ios-update-item";
+        btn.innerHTML =
+          row.name +
+          "<span>Sizin: v" +
+          row.current +
+          " · Güncel: v" +
+          row.version +
+          "</span>";
+        btn.addEventListener("click", function () {
+          hideModal();
+          downloadAndInstall(row.installUrl);
+        });
+        list.appendChild(btn);
+      });
+      list.hidden = false;
+    }
+    modal.hidden = false;
   }
 
   async function fetchIosLatest(item) {
     var upd = item.iosUpdate || {};
     if (upd.versionUrl) return latestFromInstallPage(upd.versionUrl);
-    if (upd.releaseTag && upd.githubRepo) return latestFromGithubAsset(upd);
+    if (upd.githubRepo && (upd.releaseTag || upd.scanReleases)) return latestFromGithubAsset(upd);
     throw new Error("ios-update-config");
   }
 
@@ -579,6 +746,8 @@
         return { status: "error" };
       }
       if (compareVersions(info.version, CFG.version) <= 0) {
+        var child = await checkAndroidApps({ silent: silent });
+        if (child && child.status === "available") return child;
         if (!silent) toast(t("upToDate", { ver: CFG.version }));
         return { status: "up-to-date", version: info.version };
       }

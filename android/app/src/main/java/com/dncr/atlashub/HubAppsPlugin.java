@@ -25,17 +25,24 @@ public class HubAppsPlugin extends Plugin {
     public void scan(PluginCall call) {
         JSArray packages = call.getArray("packages");
         JSObject installed = new JSObject();
+        JSObject versions = new JSObject();
         PackageManager pm = getContext().getPackageManager();
         if (packages != null) {
             for (int i = 0; i < packages.length(); i++) {
                 String pkg = packages.optString(i, "");
                 if (pkg.isEmpty()) continue;
-                installed.put(pkg, isInstalled(pm, pkg));
+                boolean yes = isInstalled(pm, pkg);
+                installed.put(pkg, yes);
+                if (yes) {
+                    String ver = installedVersion(pm, pkg);
+                    if (ver != null && !ver.isEmpty()) versions.put(pkg, ver);
+                }
             }
         }
         persist(installed);
         JSObject ret = new JSObject();
         ret.put("installed", installed);
+        ret.put("versions", versions);
         call.resolve(ret);
     }
 
@@ -75,6 +82,15 @@ public class HubAppsPlugin extends Plugin {
         ret.put("json", prefs.getString("map", "{}"));
         ret.put("hubVersion", prefs.getString("hubVersion", ""));
         call.resolve(ret);
+    }
+
+    private String installedVersion(PackageManager pm, String pkg) {
+        try {
+            android.content.pm.PackageInfo info = pm.getPackageInfo(pkg, 0);
+            return info != null ? info.versionName : null;
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     private boolean isInstalled(PackageManager pm, String pkg) {

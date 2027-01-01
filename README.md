@@ -39,8 +39,12 @@ Yeni sürüm varsa MedyaAtlas tarzı diyalog → indir → kur. Elle:
 
 iPhone Hub, MedyaAtlas gibi Ad Hoc kurulum sayfalarını kontrol eder
 (RideAtlas / DayAtlas / MedyaAtlas). Yeni IPA varsa diyalog çıkar → Safari’de
-**Yükle**. Data Usage / Dosya İndirici Sideloadly IPA’sı değişince aynı diyalog
-IPA indirme sayfasını açar. Hub’un kendisi Safari’de sayfa yenilemeyle güncellenir.
+**Yükle**. Data Usage / Downloader Atlas / Citygate Sideloadly IPA’sı değişince
+aynı diyalog IPA indirme sayfasını açar. Hub’un kendisi Safari’de sayfa
+yenilemeyle güncellenir.
+
+Android Hub, kurulu uygulamaların `versionName` değerini GitHub’daki son APK
+ile karşılaştırır (Citygate, GPX Edit, Kolay Dil, DNCR Games ve diğer GitHub APK’ları).
 
 Sabit indirme linki:
 https://github.com/alid67-git/AtlasHub/releases/download/android-latest/AtlasHub.apk
