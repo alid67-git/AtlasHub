@@ -1,0 +1,265 @@
+{
+  "updatedAt": "2027-01-01T12:59:25.829Z",
+  "apps": [
+    {
+      "id": "rideatlas",
+      "name": "RideAtlas",
+      "blurb": "GPS rota · kayıt · harita",
+      "url": "https://alid67-git.github.io/RideAtlas/",
+      "icon": "assets/apps/rideatlas.png",
+      "packageId": "com.rideatlas.rideatlas",
+      "installUrl": "https://github.com/alid67-git/RideAtlas/releases/download/android-latest/RideAtlas.apk",
+      "iosScheme": "rideatlas://",
+      "iosInstallUrl": "https://alid67-git.github.io/RideAtlas/install-adhoc.html"
+    },
+    {
+      "id": "dayatlas",
+      "name": "DayAtlas",
+      "blurb": "Günlük plan · alışkanlık",
+      "url": "https://alid67-git.github.io/DayAtlas/",
+      "icon": "assets/apps/dayatlas.png",
+      "packageId": "com.dayatlas.app",
+      "installUrl": "https://github.com/alid67-git/DayAtlas/releases/download/android-latest/DayAtlas.apk",
+      "iosScheme": "dayatlas://",
+      "iosInstallUrl": "https://alid67-git.github.io/DayAtlas/install-adhoc.html"
+    },
+    {
+      "id": "medyaatlas",
+      "name": "MedyaAtlas",
+      "blurb": "Medya arşivi · düzen",
+      "url": "https://alid67-git.github.io/MedyaAtlas/",
+      "icon": "assets/apps/medyaatlas.png",
+      "packageId": "com.medyaatlas.medyaatlas_mobile",
+      "installUrl": "https://github.com/alid67-git/MedyaAtlas/releases/download/android-latest/MedyaAtlas.apk",
+      "iosScheme": "medyaatlas://"
+    },
+    {
+      "id": "expenseatlas",
+      "name": "ExpenseAtlas",
+      "blurb": "Bütçe · harcama takibi",
+      "url": "https://expenseatlas.vercel.app/",
+      "icon": "assets/apps/expenseatlas.png",
+      "packageId": "app.expenseatlas",
+      "installUrl": "https://expenseatlas.vercel.app/MoneyAtlas.apk"
+    },
+    {
+      "id": "data-usage",
+      "name": "Data Usage Atlas",
+      "blurb": "GSM · Wi-Fi sayaç",
+      "url": "data-usage.html",
+      "icon": "assets/apps/datausage.png",
+      "packageId": "com.datausageatlas.app",
+      "installUrl": "https://github.com/alid67-git/data-usage-atlas-indir/releases/latest/download/DataUsageAtlas.apk",
+      "iosScheme": "datausageatlas://",
+      "iosNativeOnly": true,
+      "iosInstallUrl": "data-usage.html",
+      "iosHelp": "Data Usage Atlas iPhone tarayıcısında çalışmaz. Uygulama kuruluysa Hub onu açar; değilse Sideloadly ile IPA yüklemeniz gerekir."
+    },
+    {
+      "id": "saglik",
+      "name": "Sağlık Hub",
+      "blurb": "Tahlil · aile takibi",
+      "url": "https://saglik-takip-seven.vercel.app/",
+      "icon": "assets/apps/saglik.png"
+    },
+    {
+      "id": "dosya-indirici",
+      "name": "Dosya İndirici",
+      "blurb": "Dosya · video indir",
+      "url": "dosya-indirici.html",
+      "icon": "assets/apps/dosyaindirici.png",
+      "packageId": "app.indirici",
+      "installUrl": "https://github.com/alid67-git/AtlasHub/releases/download/dosya-indirici/DosyaIndirici.apk",
+      "iosScheme": "dosyaindirici://",
+      "iosNativeOnly": true,
+      "iosInstallUrl": "dosya-indirici.html",
+      "iosHelp": "Dosya İndirici iPhone tarayıcısında çalışmaz. Uygulama kuruluysa Hub onu açar; değilse Sideloadly ile IPA yüklemeniz gerekir."
+    },
+    {
+      "id": "bankatlas",
+      "name": "BankAtlas",
+      "blurb": "Ekstre · kart · rapor",
+      "url": "https://bank-atlas-tau.vercel.app/",
+      "icon": "assets/apps/bankatlas.png"
+    },
+    {
+      "id": "citygate",
+      "name": "Citygate P111",
+      "blurb": "Kira · doluluk · ödeme",
+      "url": "https://github.com/alid67-git/CityGate-House-Rent/releases/latest",
+      "icon": "assets/apps/citygate.png",
+      "packageId": "com.alidincer.citygatep111",
+      "installUrl": "https://github.com/alid67-git/CityGate-House-Rent/releases/download/android-latest/CitygateP111.apk",
+      "iosNativeOnly": true,
+      "iosInstallUrl": "https://github.com/alid67-git/CityGate-House-Rent/releases",
+      "iosHelp": "Citygate iPhone Safari’de çalışmaz: Club Miracle girişi yalnızca kurulu uygulamada olur. iOS paketi imzasız IPA’dır; Sideloadly veya AltStore ile yüklemeniz gerekir."
+    },
+    {
+      "id": "kolay-dil",
+      "name": "Kolay Dil",
+      "blurb": "Dil öğrenme · pratik",
+      "url": "https://alid67-git.github.io/kolay-dil-ogren/",
+      "icon": "assets/apps/kolaydil.png",
+      "packageId": "io.alid67.kolaydilogren",
+      "installUrl": "https://github.com/alid67-git/kolay-dil-ogren/releases/download/android-latest/KolayDilOgren.apk"
+    },
+    {
+      "id": "phuket-house",
+      "name": "Phuket House",
+      "blurb": "Ev arama · Phuket",
+      "url": "https://phukethousebuy.vercel.app/",
+      "icon": "assets/apps/phuket.png"
+    },
+    {
+      "id": "moto-rent",
+      "name": "Moto Rent",
+      "blurb": "Tayland motor kiralama",
+      "url": "https://thailand-moto-rent.vercel.app/",
+      "icon": "assets/apps/motorent.png"
+    },
+    {
+      "id": "villa-rent",
+      "name": "Villa Rent",
+      "blurb": "Tayland villa kiralama",
+      "url": "https://thailand-villa-rent.vercel.app/",
+      "icon": "assets/apps/villarent.png"
+    },
+    {
+      "id": "ucuzbilet",
+      "name": "Ucuz Bilet",
+      "blurb": "ucuzbilet.online",
+      "url": "https://www.ucuzbilet.online/",
+      "icon": "assets/apps/ucuzbilet.png"
+    }
+  ],
+  "tools": [
+    {
+      "id": "cudy",
+      "name": "Cudy Türkiye",
+      "blurb": "www.cudyturkiye.com",
+      "url": "https://www.cudyturkiye.com",
+      "mark": "CT",
+      "tone": ""
+    },
+    {
+      "id": "cudy-budget",
+      "name": "Cudy Bütçe",
+      "blurb": "Pazarlama bütçesi",
+      "url": "https://cudy-marketing-budget.vercel.app/",
+      "icon": "assets/apps/cudybudget.png"
+    },
+    {
+      "id": "cudy-b2b",
+      "name": "Cudy B2B",
+      "blurb": "Toptancı stok · fiyat",
+      "url": "https://github.com/alid67-git/cudyB2BPlatform",
+      "mark": "B2",
+      "tone": "sky",
+      "iosUnavailable": true,
+      "iosHelp": "Cudy B2B paneli henüz iPhone’dan açılacak canlı adrese bağlı değil. Hub şu an özel GitHub deposuna gidiyor; Safari orada 404 görür. Panel yayınlanınca bu kutu o adresi açacak."
+    },
+    {
+      "id": "gpx-edit",
+      "name": "GPX Edit",
+      "blurb": "GPX düzenleme",
+      "url": "https://alid67-git.github.io/GPX_Edit/",
+      "icon": "assets/apps/gpxedit.png",
+      "packageId": "com.gpxedit.gpx_edit_app",
+      "installUrl": "https://github.com/alid67-git/GPX_Edit/releases/download/latest/app-release.apk",
+      "mark": "GX",
+      "tone": "sky"
+    },
+    {
+      "id": "price-tracker",
+      "name": "Price Tracker",
+      "blurb": "Fiyat ara · rekabet",
+      "url": "https://price-tracker-api-leyb.onrender.com/",
+      "mark": "PT",
+      "tone": "lime"
+    }
+  ],
+  "wipTools": [
+    {
+      "id": "video-edit",
+      "name": "Video Edit",
+      "blurb": "Video düzenleme",
+      "url": "https://github.com/alid67-git/video-edit",
+      "mark": "VE",
+      "tone": "rose"
+    }
+  ],
+  "games": [
+    {
+      "id": "kati",
+      "name": "Kati",
+      "blurb": "Kırmızı vs yeşil",
+      "url": "https://alid67-git.github.io/DNCR-Games/kati/",
+      "icon": "assets/kati-icon.png",
+      "packageId": "com.dncr.games",
+      "installUrl": "https://github.com/alid67-git/DNCR-Games/releases/download/hub-v1.0.24/DNCR-Games-hub-1.0.24.apk"
+    },
+    {
+      "id": "noktalar",
+      "name": "Noktalar",
+      "blurb": "Çizgi çek, kutu kapat",
+      "url": "https://alid67-git.github.io/DNCR-Games/noktalar/",
+      "icon": "assets/noktalar-icon.png",
+      "packageId": "com.dncr.games",
+      "installUrl": "https://github.com/alid67-git/DNCR-Games/releases/download/hub-v1.0.24/DNCR-Games-hub-1.0.24.apk"
+    },
+    {
+      "id": "dokuztas",
+      "name": "Dokuztaş",
+      "blurb": "Değirmen kur",
+      "url": "https://alid67-git.github.io/DNCR-Games/dokuztas/",
+      "icon": "assets/dokuztas-icon.png",
+      "packageId": "com.dncr.games",
+      "installUrl": "https://github.com/alid67-git/DNCR-Games/releases/download/hub-v1.0.24/DNCR-Games-hub-1.0.24.apk"
+    },
+    {
+      "id": "kusatma",
+      "name": "Kuşatma",
+      "blurb": "Kuşat, esir al",
+      "url": "https://alid67-git.github.io/DNCR-Games/kusatma/",
+      "icon": "assets/kusatma-icon.png",
+      "packageId": "com.dncr.games",
+      "installUrl": "https://github.com/alid67-git/DNCR-Games/releases/download/hub-v1.0.24/DNCR-Games-hub-1.0.24.apk"
+    },
+    {
+      "id": "sayi",
+      "name": "Sayı Bulma",
+      "blurb": "4 hane · artı / eksi",
+      "url": "https://alid67-git.github.io/DNCR-Games/sayi/",
+      "icon": "assets/sayi-icon.png",
+      "packageId": "com.dncr.games",
+      "installUrl": "https://github.com/alid67-git/DNCR-Games/releases/download/hub-v1.0.24/DNCR-Games-hub-1.0.24.apk"
+    },
+    {
+      "id": "fanorona",
+      "name": "Fanorona",
+      "blurb": "Yaklaş, uzaklaş, zincirle",
+      "url": "https://alid67-git.github.io/DNCR-Games/fanorona/",
+      "icon": "assets/fanorona-icon.png",
+      "packageId": "com.dncr.games",
+      "installUrl": "https://github.com/alid67-git/DNCR-Games/releases/download/hub-v1.0.24/DNCR-Games-hub-1.0.24.apk"
+    },
+    {
+      "id": "dama",
+      "name": "Dama",
+      "blurb": "Türk daması",
+      "url": "https://alid67-git.github.io/DNCR-Games/dama/",
+      "icon": "assets/dama-icon.png",
+      "packageId": "com.dncr.games",
+      "installUrl": "https://github.com/alid67-git/DNCR-Games/releases/download/hub-v1.0.24/DNCR-Games-hub-1.0.24.apk"
+    },
+    {
+      "id": "tavla",
+      "name": "Tavla",
+      "blurb": "Zar at, yürüt, kapıya",
+      "url": "https://alid67-git.github.io/DNCR-Games/tavla/",
+      "icon": "assets/tavla-icon.png",
+      "packageId": "com.dncr.games",
+      "installUrl": "https://github.com/alid67-git/DNCR-Games/releases/download/hub-v1.0.24/DNCR-Games-hub-1.0.24.apk"
+    }
+  ]
+}

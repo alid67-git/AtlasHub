@@ -44,7 +44,9 @@ https://github.com/alid67-git/AtlasHub/releases/download/android-latest/AtlasHub
 > `hub-vX.Y.Z` release + `AtlasHub.apk` yayınlanır ve `android-latest` aynı APK ile yenilenir.
 > Yalnızca `www/version.json` yükseltmek yetmez; telefon eski APK’da kalır.
 
-Menü: `www/app-config.js` · Pages: `docs/` · sürüm: `www/version.json`
+Menü kataloğu: `www/catalog.json` · yedek liste: `www/app-config.js` · Pages: `docs/` · sürüm: `www/version.json`
+
+Hub açılışta `https://alid67-git.github.io/AtlasHub/catalog.json` okur. Yeni program eklemek için bu kataloğa kutu eklemek yeter; iPhone’da sayfa yenilenince görünür. Android’de kutu katalogdan gelir. Yeni Android paketinin kurulu görünmesi için paket adı Hub APK `queries` listesine de eklenmelidir.
 
 iPhone Hub: Citygate Safari’de giriş yapamaz (yalnızca kurulu uygulama). Cudy B2B henüz canlı panel adresine bağlı değil. BankAtlas Grok Build kimliği ister; Safari’de kimlik yoksa API 401 döner.
 
